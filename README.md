@@ -1,4 +1,4 @@
-# Coffee Shop · Akmal (Onyx)
+# Coffee Shop . Web Dev Project
 
 The backend contribution provides customer accounts, product administration and order placement. It uses PHP 8.1+ with PDO MySQL and an InnoDB database. The storefront currency is Malaysian ringgit (RM).
 
