@@ -1,19 +1,19 @@
 :root {
     color: #2b211b;
-    background: #f8f4ec;
-    font: 100%/1.55 system-ui, sans-serif;
+    background: #FAF6F0;
+    font: 100%/1.55 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; background: #FAF6F0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 header { border-bottom: 1px solid #806653; }
 nav, main { margin: auto; max-width: 66rem; padding: 1rem; }
 nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+h1, h2 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.15; }
 a { color: #6b3420; }
 .fields { display: grid; gap: .8rem; max-width: 36rem; }
 label { display: grid; gap: .25rem; }
 label:has([type=checkbox]) { display: flex; align-items: center; }
-input, textarea, button { font: inherit; padding: .45rem .65rem; border: 1px solid #806653; }
+input, textarea, button { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: .45rem .65rem; border: 1px solid #806653; }
 textarea { min-height: 5rem; }
 button { background: #4f2b1d; color: white; cursor: pointer; width: fit-content; }
 :focus-visible { outline: 3px solid #176569; outline-offset: 3px; }
@@ -22,3 +22,124 @@ button { background: #4f2b1d; color: white; cursor: pointer; width: fit-content;
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; border-bottom: 1px solid #b39f8c; padding: .6rem; }
 td form { display: inline-block; margin: .2rem; }
+
+/* Home & Deals page styles */
+.hero {
+    background: #efe8da;
+    border: 1px solid #b39f8c;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+.eyebrow {
+    margin: 0 0 .25rem;
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b3420;
+}
+.hero-copy {
+    margin: .25rem 0 .75rem;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    align-items: center;
+    margin: 0;
+}
+.button-link {
+    display: inline-block;
+    background: #4f2b1d;
+    color: #ffffff;
+    text-decoration: none;
+    padding: .45rem .85rem;
+    border: 1px solid #4f2b1d;
+}
+.status-banner {
+    background: #e6f0e8;
+    border: 1px solid #4b7756;
+    color: #1f3d27;
+    padding: .65rem .9rem;
+    margin-block: 1rem;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #b39f8c;
+    background: #fffdf9;
+    padding: 1rem;
+}
+.product-image {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    margin-bottom: .75rem;
+    border: 1px solid #d8c9b8;
+}
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .4rem;
+    font-size: .85rem;
+}
+.category-tag {
+    color: #6b3420;
+    font-weight: 600;
+}
+.badge-sale {
+    background: #6b3420;
+    color: #ffffff;
+    padding: .15rem .45rem;
+    font-size: .78rem;
+    font-weight: 700;
+}
+.product-title {
+    margin: .15rem 0 .4rem;
+    font-size: 1.15rem;
+}
+.product-desc {
+    margin: 0 0 .85rem;
+    flex-grow: 1;
+}
+.product-price {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+.price-current,
+.price-sale {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #2b211b;
+}
+.price-original {
+    color: #6f5c4e;
+    font-size: .92rem;
+}
+.stock-note {
+    margin: 0 0 .75rem;
+    font-size: .88rem;
+    color: #5a483b;
+}
+.add-cart-form {
+    display: flex;
+    align-items: flex-end;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+.qty-label {
+    font-size: .85rem;
+}
+.qty-input {
+    width: 4.5rem;
+}
