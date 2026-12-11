@@ -75,10 +75,13 @@ if (is_post()) {
 
 page_start('Your coffee account');
 ?>
-<div class="akmal-account-intro">
-    <p class="sf-eyebrow">YOUR COFFEE ACCOUNT</p>
-    <p class="akmal-page-lede">Save your favourites, track your orders, and make every cup count.</p>
-</div>
+<section class="akmal-account-intro" aria-label="Coffee / Co. account welcome">
+    <div class="akmal-account-intro-copy">
+        <p class="sf-eyebrow">GOOD COFFEE, EVERY DAY</p>
+        <h2>Your ritual, all together.</h2>
+        <p class="akmal-page-lede">Save your favourites, track your orders, and make every cup count.</p>
+    </div>
+</section>
 <section class="akmal-auth-card" aria-label="Account access">
     <nav class="akmal-auth-tabs" aria-label="Choose account action">
         <a href="login.php?mode=login<?= h($next) ?>"<?= !$register ? ' class="is-current" aria-current="page"' : '' ?>>Login</a>
