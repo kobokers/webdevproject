@@ -43,14 +43,14 @@ function sf_stock_label(int $stock): string
 }
 
 /**
- * Returns a safe relative image path under assets/images/ if the file exists,
+ * Returns a safe relative project or uploaded image path if the file exists,
  * or '' so the card renders its placeholder box cleanly.
  */
 function sf_image(?string $path): string
 {
     $path = ltrim(trim((string)$path), '/');
     if ($path === '' || str_contains($path, '..')
-        || !preg_match('~^assets/images/[A-Za-z0-9_./-]+$~', $path)) {
+        || !preg_match('~^(?:assets/images/[A-Za-z0-9_./-]+|uploads/products/[a-f0-9]{32}\.(?:jpg|png|webp))$~iD', $path)) {
         return '';
     }
     return is_file(dirname(__DIR__) . '/' . $path) ? $path : '';

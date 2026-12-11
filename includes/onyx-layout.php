@@ -14,6 +14,9 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     }
 
     $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $scriptPath = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    $isAdminPage = preg_match('~(?:^|/)admin(?:/|$)~', $scriptPath) === 1;
+    $isAdminContext = $isAdminPage || ($_SESSION['role'] ?? '') === 'admin';
     $pageClass = match ($currentScript) {
         'login.php' => 'akmal-account-page',
         'products.php' => 'akmal-admin-page',
@@ -43,6 +46,9 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
         <a href="<?= h($root) ?>index.php" class="sf-brand">COFFEE / CO.</a>
 
         <div class="sf-nav-center">
+            <?php if ($isAdminPage): ?>
+                <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link is-active">Products</a>
+            <?php else: ?>
             <a href="<?= h($root) ?>index.php" class="sf-nav-link<?= $currentScript === 'index.php' ? ' is-active' : '' ?>">Home</a>
             <a href="<?= h($root) ?>deals.php" class="sf-nav-link<?= $currentScript === 'deals.php' ? ' is-active' : '' ?>">Shop</a>
             <a href="<?= h($root) ?>index.php#brew-guides" class="sf-nav-link">Brew Guides</a>
@@ -51,18 +57,24 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
             <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                 <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link">Products</a>
             <?php endif; ?>
+            <?php endif; ?>
         </div>
 
         <div class="sf-nav-right">
-            <a href="<?= h($root) ?>deals.php" class="sf-nav-link">&#128269; Search</a>
-            <a href="<?= h($root) ?>login.php" class="sf-nav-link">Account / Login</a>
-            <?php if (isset($_SESSION['user_id'])): ?>
+            <?php if (!$isAdminContext): ?>
+                <a href="<?= h($root) ?>deals.php" class="sf-nav-link"><svg class="sf-search-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.75" cy="6.75" r="4.75"></circle><path d="m10.25 10.25 3.5 3.5"></path></svg>Search</a>
+            <?php endif; ?>
+            <?php if (!isset($_SESSION['user_id'])): ?>
+                <a href="<?= h($root) ?>login.php" class="sf-nav-link">Account / Login</a>
+            <?php else: ?>
                 <form method="post" action="<?= h($root) ?>login.php" class="sf-nav-logout">
                     <?= csrf_field() ?>
                     <button type="submit" name="action" value="logout" class="sf-nav-btn-text">Sign out</button>
                 </form>
             <?php endif; ?>
-            <a href="<?= h($cartHref) ?>" class="sf-cart-pill">Cart (<?= $cartCount ?>)</a>
+            <?php if (!$isAdminContext): ?>
+                <a href="<?= h($cartHref) ?>" class="sf-cart-pill">Cart (<?= $cartCount ?>)</a>
+            <?php endif; ?>
         </div>
     </nav>
 </header>

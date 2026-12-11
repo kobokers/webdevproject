@@ -5,7 +5,7 @@ require __DIR__ . '/includes/onyx-layout.php';
 
 $error = '';
 $register = ($_GET['mode'] ?? '') === 'register';
-$accountImage = $register ? 'house-blend.jpg' : 'sumatra-dark-roast.jpg';
+$accountImage = $register ? 'sumatra-dark-roast.jpg' : 'hero-coffee.jpg';
 $checkout = ($_GET['next'] ?? '') === 'checkout';
 $next = $checkout ? '&next=checkout' : '';
 $email = '';
