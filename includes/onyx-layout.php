@@ -21,6 +21,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
         'login.php' => 'akmal-account-page',
         'products.php' => 'akmal-admin-page',
         'checkout.php' => 'akmal-checkout-page',
+        'orders.php' => 'akmal-orders-page',
         default => '',
     };
     $cartHref = is_file(__DIR__ . '/../shop/cart.php')
@@ -68,6 +69,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
             <?php if (!isset($_SESSION['user_id'])): ?>
                 <a href="<?= h($root) ?>login.php" class="sf-nav-link">Account / Login</a>
             <?php else: ?>
+                <?php if (($_SESSION['role'] ?? '') !== 'admin'): ?><a href="<?= h($root) ?>shop/orders.php" class="sf-nav-link<?= $currentScript === 'orders.php' ? ' is-active' : '' ?>">My orders</a><?php endif; ?>
                 <form method="post" action="<?= h($root) ?>login.php" class="sf-nav-logout">
                     <?= csrf_field() ?>
                     <button type="submit" name="action" value="logout" class="sf-nav-btn-text">Sign out</button>

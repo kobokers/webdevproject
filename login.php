@@ -7,7 +7,8 @@ $error = '';
 $register = ($_GET['mode'] ?? '') === 'register';
 $accountImage = $register ? 'sumatra-dark-roast.jpg' : 'hero-coffee.jpg';
 $checkout = ($_GET['next'] ?? '') === 'checkout';
-$next = $checkout ? '&next=checkout' : '';
+$orders = ($_GET['next'] ?? '') === 'orders';
+$next = $checkout ? '&next=checkout' : ($orders ? '&next=orders' : '');
 $email = '';
 $name = '';
 
@@ -31,7 +32,7 @@ if (is_post()) {
     }
 
     if (isset($_SESSION['user_id'])) {
-        redirect($checkout ? 'shop/checkout.php' : 'login.php');
+                redirect($checkout ? 'shop/checkout.php' : ($orders ? 'shop/orders.php' : 'login.php'));
     }
 
     $email = strtolower(trim(post('email')));
@@ -86,7 +87,7 @@ if (is_post()) {
                 } else {
                     remember_revoke_current();
                 }
-                redirect($checkout ? 'shop/checkout.php' : ($user['role'] === 'admin' ? 'admin/products.php' : 'login.php'));
+                redirect($checkout ? 'shop/checkout.php' : ($orders ? 'shop/orders.php' : ($user['role'] === 'admin' ? 'admin/products.php' : 'login.php')));
             }
 
             $connection->beginTransaction();
@@ -134,7 +135,7 @@ page_start('Your coffee account', '', false);
             <?php if (isset($_SESSION['user_id'])): ?>
                 <h2>You’re signed in</h2>
                 <p class="akmal-auth-description">Your next coffee order is just a click away.</p>
-                <a class="sf-btn sf-btn-dark akmal-auth-submit" href="shop/checkout.php">Continue to checkout <span aria-hidden="true">→</span></a>
+                <a class="sf-btn sf-btn-dark akmal-auth-submit" href="<?= $checkout ? 'shop/checkout.php' : ($orders ? 'shop/orders.php' : 'shop/checkout.php') ?>"><?= $orders ? 'View my orders' : ($checkout ? 'Continue to checkout' : 'Continue shopping') ?> <span aria-hidden="true">→</span></a>
             <?php else: ?>
                 <h2><?= $register ? 'Create your account' : 'Welcome back' ?></h2>
                 <p class="akmal-auth-description"><?= $register ? 'Create an account for your orders and saved coffees.' : 'Sign in to see your orders and saved coffees.' ?></p>

@@ -11,7 +11,8 @@
 
 body.akmal-account-page main,
 body.akmal-admin-page main,
-body.akmal-checkout-page main {
+body.akmal-checkout-page main,
+body.akmal-orders-page main {
     width: min(1200px, 100%);
     margin: 0 auto;
     padding: clamp(36px, 6vw, 76px) 24px 88px;
@@ -20,7 +21,8 @@ body.akmal-checkout-page main {
 
 body.akmal-account-page main > h1:first-child,
 body.akmal-admin-page main > h1:first-child,
-body.akmal-checkout-page main > h1:first-child {
+body.akmal-checkout-page main > h1:first-child,
+body.akmal-orders-page main > h1:first-child {
     display: block;
     max-width: 760px;
     margin: 0 0 10px;
@@ -223,17 +225,88 @@ body.akmal-checkout-page main > h1:first-child {
 .akmal-archive-button:hover { border-color: #765144; background: #faf5f1; }
 .akmal-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-.akmal-checkout-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 20px; align-items: start; }
-.akmal-order-table { margin: 0; }
-.akmal-order-table table { width: 100%; }
-.akmal-order-table th, .akmal-order-table td { padding: 15px 8px; border-bottom: 1px solid #eee8df; font-size: .85rem; }
-.akmal-order-table thead th { color: var(--akmal-muted); font-size: .7rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
-.akmal-order-table tfoot th, .akmal-order-table tfoot td { border-bottom: 0; padding-top: 21px; font-size: 1rem; font-weight: 700; }
-.akmal-order-note, .akmal-secure-note { margin: 20px 0 0; color: var(--akmal-muted); font-size: .78rem; }
-.akmal-order-note span { margin-right: 7px; color: var(--akmal-green); font-weight: 700; }
-.akmal-delivery-form { display: grid; gap: 18px; }
-.akmal-delivery-form .akmal-button { width: 100%; margin-top: 2px; }
-.akmal-secure-note { margin-top: -7px; text-align: center; }
+.akmal-checkout-steps { display: flex; align-items: flex-start; gap: 0; margin: 0 0 25px; padding: 0; list-style: none; }
+.akmal-checkout-steps li { position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; gap: 8px; color: #70665d; font-size: .8rem; text-align: center; }
+.akmal-checkout-steps li:not(:last-child)::after { position: absolute; top: 14px; left: calc(50% + 20px); width: calc(100% - 40px); height: 1px; background: #d4ccc0; content: ''; }
+.akmal-step-label { min-height: 1.2em; }
+.akmal-step-number { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border: 1px solid #cfc4b6; border-radius: 50%; background: #fffdf9; color: #65594f; font-size: .72rem; }
+.akmal-checkout-steps li.is-complete .akmal-step-number, .akmal-checkout-steps li.is-current .akmal-step-number { border-color: #4d3325; background: #4d3325; color: #fff; }
+.akmal-checkout-steps li.is-current { color: #35251a; font-weight: 700; }
+.akmal-checkout-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+.akmal-checkout-page .akmal-cafe-checkout > .akmal-panel { min-width: 0; border: 1px solid var(--akmal-line); border-radius: 0; background: var(--akmal-paper); box-shadow: none; }
+
+/* Customer order history */
+.akmal-my-orders { padding-top: 8px; padding-bottom: 64px; }
+.akmal-orders-intro { margin: 0 0 24px; color: var(--akmal-muted); }
+.akmal-orders-empty, .akmal-order-card { border: 1px solid var(--akmal-line); background: var(--akmal-paper); }
+.akmal-orders-empty { padding: 32px; }
+.akmal-orders-empty h2, .akmal-order-card h2 { margin: 0; font-size: 1.2rem; }
+.akmal-orders-empty p { color: var(--akmal-muted); }
+.akmal-order-list { display: grid; gap: 18px; }
+.akmal-order-card { padding: 26px 30px; }
+.akmal-order-card-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--akmal-line); }
+.akmal-order-card-header .akmal-eyebrow { margin: 0 0 5px; color: var(--akmal-green); font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
+.akmal-order-status { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 10px; border: 1px solid var(--akmal-line); color: var(--akmal-ink); font-size: .8rem; font-weight: 600; }
+.akmal-order-status.status-shipped, .akmal-order-status.status-delivered { border-color: var(--akmal-green); color: var(--akmal-green); }
+.akmal-order-status.status-cancelled { color: var(--akmal-muted); }
+.akmal-my-order-items { margin: 0; padding: 4px 0; list-style: none; }
+.akmal-my-order-items li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--akmal-line); }
+.akmal-my-order-items li > :last-child { white-space: nowrap; text-align: right; }
+.akmal-my-order-items small { display: block; margin-top: 3px; color: var(--akmal-muted); }
+.akmal-order-meta { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 16px 0; }
+.akmal-order-meta div { min-width: 120px; }
+.akmal-order-meta dt { color: var(--akmal-muted); font-size: .78rem; }
+.akmal-order-meta dd { margin: 3px 0 0; }
+.akmal-order-total { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--akmal-line); }
+@media (max-width: 600px) {
+    .akmal-my-orders { padding: 8px 16px 44px; }
+    .akmal-order-card { padding: 20px 16px; }
+    .akmal-order-card-header { align-items: flex-start; }
+    .akmal-order-meta { gap: 12px 20px; }
+}
+.akmal-pickup-panel { display: flex; min-height: 100%; flex-direction: column; gap: 22px; padding: 32px; }
+.akmal-pickup-panel > h2, .akmal-summary-title { margin: 0; color: var(--akmal-ink); font-size: 1.3rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; }
+.akmal-pickup-location { display: flex; align-items: center; gap: 13px; padding: 15px; border: 1px solid var(--akmal-line); background: var(--akmal-cream); }
+.akmal-pickup-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; color: var(--akmal-coffee); }
+.akmal-pickup-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.akmal-pickup-location strong { display: block; color: var(--akmal-ink); font-size: .9rem; }
+.akmal-pickup-location p { margin: 4px 0 0; color: #70665d; font-size: .8rem; line-height: 1.45; }
+.akmal-delivery-form { display: grid; gap: 20px; }
+.akmal-checkout-field { display: grid; gap: 8px; min-width: 0; }
+.akmal-checkout-field label { display: flex; align-items: baseline; gap: 5px; color: var(--akmal-ink); font-size: .9rem; font-weight: 600; }
+.akmal-required-marker { color: #8c2e21; }
+.akmal-optional-label { color: #70665d; font-size: .75rem; font-weight: 400; }
+.akmal-pickup-form input, .akmal-pickup-form textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d8d0c5; border-radius: 0; background: #fff; color: var(--akmal-ink); font: inherit; font-size: .95rem; box-shadow: none; }
+.akmal-pickup-form textarea { min-height: 88px; resize: vertical; }
+.akmal-pickup-form input:focus, .akmal-pickup-form textarea:focus { border-color: var(--akmal-coffee); outline: 0; box-shadow: none; }
+.akmal-pickup-form [aria-invalid="true"] { border-color: #8c2e21; }
+.akmal-field-error { color: #8c2e21; font-size: .82rem; }
+.akmal-field-error[hidden] { display: none; }
+.akmal-pickup-form .akmal-button { display: flex; width: 100%; min-height: 52px; justify-content: center; margin-top: auto; border-radius: 0; background: var(--akmal-coffee); }
+.akmal-pickup-form .akmal-button > span { display: inline-flex; align-items: center; gap: 9px; }
+.akmal-pickup-form .akmal-button:hover { background: #382419; }
+.akmal-order-panel { position: sticky; top: 20px; padding: 0; }
+.akmal-summary-details > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 32px 32px 20px; list-style: none; cursor: default; }
+.akmal-summary-details > summary { pointer-events: none; }
+.akmal-summary-details > summary::-webkit-details-marker { display: none; }
+.akmal-summary-mobile-total { display: none; color: var(--akmal-ink); font-size: 1rem; font-weight: 700; }
+.akmal-summary-content { padding: 0 32px 32px; }
+.akmal-summary-item-count { margin: 0 0 15px; color: #70665d; font-size: .8rem; }
+.akmal-summary-items { margin: 0; padding: 0; list-style: none; }
+.akmal-summary-items li { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid var(--akmal-line); }
+.akmal-summary-items li > div { display: grid; gap: 5px; min-width: 0; }
+.akmal-summary-items strong { color: var(--akmal-ink); font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+.akmal-summary-items li > div > span { color: #70665d; font-size: .82rem; }
+.akmal-summary-price { flex: 0 0 auto; color: var(--akmal-ink); font-size: .9rem; text-align: right; white-space: nowrap; }
+.akmal-summary-totals { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--akmal-line); }
+.akmal-summary-totals > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; color: #70665d; font-size: .88rem; }
+.akmal-summary-totals dt, .akmal-summary-totals dd { margin: 0; }
+.akmal-summary-totals dd { min-width: 88px; color: var(--akmal-ink); text-align: right; white-space: nowrap; }
+.akmal-summary-totals .akmal-summary-grand-total { margin-top: 5px; padding-top: 13px; border-top: 1px solid var(--akmal-line); color: var(--akmal-ink); font-size: 1rem; font-weight: 700; }
+.akmal-cafe-total-note { display: flex; gap: 12px; margin-top: 20px; padding: 14px 15px; border: 1px solid var(--akmal-line); border-radius: 0; background: var(--akmal-cream); color: #42352b; }
+.akmal-cafe-total-note > span { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border: 1px solid var(--akmal-coffee); color: var(--akmal-coffee); font-size: .8rem; }
+.akmal-cafe-total-note p { margin: 0; color: #70665d; font-size: .8rem; line-height: 1.55; }
+.akmal-cafe-total-note strong { color: var(--akmal-ink); font-size: .86rem; }
 .akmal-back-link { margin: -12px 0 20px; font-size: .85rem; }
 .akmal-back-link a { color: var(--akmal-green); text-underline-offset: 3px; }
 .akmal-order-confirmation { display: flex; align-items: center; gap: 20px; margin: 24px 0; padding: 22px 26px; border: 1px solid #bfd3c0; background: #f1f7f0; }
@@ -378,7 +451,21 @@ body.akmal-account-page main > h1:first-child {
 
 @media (max-width: 900px) {
     body.akmal-admin-page main, body.akmal-checkout-page main, body.akmal-account-page main { padding-inline: 20px; }
+    body.akmal-checkout-page main { padding-inline: 16px; }
     .akmal-admin-grid, .akmal-checkout-grid { grid-template-columns: 1fr; }
+    .akmal-checkout-grid { display: flex; flex-direction: column; gap: 14px; }
+    .akmal-checkout-grid > .akmal-order-panel { position: static; order: -1; width: 100%; }
+    .akmal-checkout-grid > .akmal-pickup-panel { width: 100%; }
+    .akmal-summary-details > summary { min-height: 54px; align-items: center; padding: 15px 16px; cursor: pointer; pointer-events: auto; }
+    .akmal-summary-details > summary::after { width: 8px; height: 8px; transform: rotate(45deg); border-right: 1px solid var(--akmal-coffee); border-bottom: 1px solid var(--akmal-coffee); content: ''; }
+    .akmal-summary-details[open] > summary::after { transform: rotate(225deg); }
+    .akmal-summary-details > summary .akmal-summary-title { font-size: .95rem; }
+    .akmal-summary-mobile-total { display: inline; margin-left: auto; font-size: .9rem; }
+    .akmal-summary-content { padding: 0 16px 16px; }
+    .akmal-summary-item-count { display: none; }
+    .akmal-pickup-panel { gap: 18px; padding: 22px; }
+    .akmal-order-panel { padding: 0; }
+    .akmal-pickup-form .akmal-button { position: static; }
     .akmal-auth-layout { grid-template-columns: 1fr; }
     .akmal-auth-story { min-height: 290px; }
     .akmal-auth-panel { width: 100%; max-width: none; }
@@ -388,7 +475,7 @@ body.akmal-account-page main > h1:first-child {
 }
 
 @media (max-width: 560px) {
-    body.akmal-admin-page main, body.akmal-checkout-page main, body.akmal-account-page main { padding: 30px 15px 56px; }
+    body.akmal-admin-page main, body.akmal-checkout-page main, body.akmal-account-page main { padding: 30px 16px 56px; }
     .akmal-admin-stats { gap: 8px; }
     .akmal-admin-stats article { min-height: 86px; padding: 12px; }
     .akmal-admin-stats span { font-size: .68rem; }
@@ -404,6 +491,16 @@ body.akmal-account-page main > h1:first-child {
     .akmal-account-story { min-height: 280px; padding: 26px; }
     .akmal-story-content h2 { font-size: clamp(2.15rem, 11vw, 3rem); }
     .akmal-account-reassurance { margin-top: 13px; }
+    .akmal-checkout-steps { margin-bottom: 18px; }
+    .akmal-checkout-steps li { gap: 6px; font-size: .68rem; }
+    .akmal-checkout-steps li:not(:last-child)::after { top: 12px; left: calc(50% + 17px); width: calc(100% - 34px); }
+    .akmal-step-number { width: 25px; height: 25px; flex-basis: 25px; }
+    .akmal-step-label { line-height: 1.2; }
+    .akmal-pickup-panel { gap: 17px; padding: 18px 16px; }
+    .akmal-pickup-panel > h2 { font-size: 1.18rem; }
+    .akmal-pickup-location { gap: 9px; padding: 12px; }
+    .akmal-delivery-form { gap: 17px; }
+    .akmal-summary-details > summary { padding-inline: 16px; }
     .akmal-order-confirmation { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
     .akmal-order-confirmation .akmal-button { width: 100%; margin-left: 0; }
     .akmal-panel-heading h2 { font-size: 1.15rem; }

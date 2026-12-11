@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS orders (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id BIGINT UNSIGNED NOT NULL,
     recipient VARCHAR(100) NOT NULL,
+    pickup_phone VARCHAR(30) NULL,
     shipping_address VARCHAR(500) NOT NULL,
     total DECIMAL(12,2) NOT NULL,
     status ENUM('pending', 'processing', 'shipped', 'delivered', 'cancelled') NOT NULL DEFAULT 'pending',
