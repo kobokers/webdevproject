@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function page_start(string $title, string $root = ''): void
+function page_start(string $title, string $root = '', bool $showHeading = true): void
 {
     global $pageRoot;
     $pageRoot = $root;
@@ -67,7 +67,7 @@ function page_start(string $title, string $root = ''): void
     </nav>
 </header>
 <main>
-    <h1><?= h($title) ?></h1>
+    <?php if ($showHeading): ?><h1><?= h($title) ?></h1><?php endif; ?>
     <?php
 }
 
