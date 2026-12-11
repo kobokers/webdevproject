@@ -76,6 +76,7 @@ if (is_post()) {
 page_start('Your coffee account');
 ?>
 <div class="akmal-account-intro">
+    <p class="akmal-account-kicker"><span class="akmal-bean" aria-hidden="true"></span> GOOD COFFEE, MADE PERSONAL</p>
     <p class="akmal-page-lede">Save your favourites, track your orders, and make every cup count.</p>
 </div>
 <section class="akmal-auth-card" aria-label="Account access">

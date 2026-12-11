@@ -238,18 +238,62 @@ body.akmal-checkout-page main > h1:first-child {
 .akmal-empty-cart p { margin: 0 0 7px; color: var(--akmal-muted); }
 
 /* Account screen follows the supplied centered login/register wireframe. */
+body.akmal-account-page main {
+    background:
+        radial-gradient(ellipse at 50% 7%, rgb(255 255 255 / 92%) 0, rgb(255 255 255 / 0%) 440px),
+        linear-gradient(180deg, #f7f1e9 0%, #f5efe6 100%);
+}
 body.akmal-account-page main > h1:first-child {
     max-width: none;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     text-align: center;
 }
-.akmal-account-intro { margin-bottom: 40px; text-align: center; }
+.akmal-account-intro { margin-bottom: 36px; text-align: center; }
+.akmal-account-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    color: #76523b;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+}
+.akmal-bean {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 17px;
+    transform: rotate(32deg);
+    border: 1px solid #76523b;
+    border-radius: 70% 35% 70% 35%;
+}
+.akmal-bean::after {
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 1px;
+    height: 13px;
+    transform: rotate(10deg);
+    background: #76523b;
+    content: '';
+}
 .akmal-account-intro .akmal-page-lede { max-width: none; margin: 0; font-size: clamp(1rem, 1.5vw, 1.3rem); }
 .akmal-auth-card {
     width: min(100%, 620px);
     margin: 0 auto 40px;
-    border: 1px solid #d8d8d8;
+    overflow: hidden;
+    border: 1px solid #e1d7cb;
+    border-radius: 9px;
     background: #fff;
+    box-shadow: 0 22px 60px rgb(70 48 31 / 13%), 0 3px 10px rgb(70 48 31 / 5%);
+}
+.akmal-auth-card::before {
+    display: block;
+    height: 74px;
+    background: linear-gradient(90deg, rgb(38 27 19 / 68%), rgb(83 55 35 / 24%)), url('../images/hero-coffee.jpg') center 43% / cover;
+    content: '';
 }
 .akmal-auth-tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
 .akmal-auth-tabs a {
@@ -257,28 +301,28 @@ body.akmal-account-page main > h1:first-child {
     min-height: 64px;
     place-items: center;
     border-bottom: 2px solid transparent;
-    background: #f3f3f3;
+    background: #f7f3ed;
     color: var(--akmal-ink);
     font-size: 1.05rem;
     text-decoration: none;
 }
-.akmal-auth-tabs a.is-current { border-bottom: 3px solid #222; background: #fff; font-weight: 700; }
+.akmal-auth-tabs a.is-current { border-bottom: 3px solid var(--akmal-coffee); background: #fff; color: var(--akmal-coffee); font-weight: 700; }
 .akmal-auth-content { padding: clamp(24px, 4vw, 36px); }
-.akmal-auth-content h2 { margin: 0 0 26px; font-size: clamp(1.45rem, 2.5vw, 1.8rem); font-weight: 650; letter-spacing: -.025em; }
+.akmal-auth-content h2 { margin: 0 0 26px; color: #33251d; font-size: clamp(1.45rem, 2.5vw, 1.8rem); font-weight: 650; letter-spacing: -.025em; }
 .akmal-auth-form { gap: 20px; }
 .akmal-auth-form label { gap: 9px; font-size: .95rem; }
-.akmal-auth-form input { min-height: 52px; border-color: #cecece; border-radius: 0; font-size: 1rem; }
+.akmal-auth-form input { min-height: 52px; border-color: #d8cbbd; border-radius: 5px; background: #fffdfa; font-size: 1rem; }
 .akmal-auth-form input::placeholder { color: #777; opacity: 1; }
 .akmal-auth-form .akmal-button {
     min-height: 58px;
     justify-content: center;
     margin-top: 8px;
-    border-color: #222;
-    border-radius: 0;
-    background: #222;
+    border-color: #4d3325;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #4d3325, #65442e);
     font-size: 1rem;
 }
-.akmal-auth-form .akmal-button:hover { background: #111; }
+.akmal-auth-form .akmal-button:hover { background: linear-gradient(110deg, #382419, #4d3325); }
 .akmal-password-hint { margin: -7px 0 0; color: var(--akmal-muted); font-size: .83rem; }
 .akmal-auth-content > .akmal-button { width: 100%; }
 .akmal-auth-content .akmal-alert { margin-bottom: 22px; }
@@ -303,7 +347,9 @@ body.akmal-account-page main > h1:first-child {
     .akmal-auth-story { min-height: 235px; padding: 25px; }
     .akmal-auth-panel { padding: 26px 21px; }
     .akmal-account-intro { margin-bottom: 28px; }
+    .akmal-account-kicker { font-size: .62rem; }
     .akmal-auth-card { margin-bottom: 24px; }
+    .akmal-auth-card::before { height: 58px; }
     .akmal-auth-tabs a { min-height: 56px; font-size: .95rem; }
     .akmal-auth-content { padding: 24px 20px; }
     .akmal-order-confirmation { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
