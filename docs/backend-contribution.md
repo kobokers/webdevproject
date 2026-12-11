@@ -1,4 +1,4 @@
-# Akmal (Onyx) · Chapters 3 and 4
+# Backend contribution · Chapters 3 and 4
 
 ## Chapter 3 · Design
 

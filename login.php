@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
-require __DIR__ . '/includes/onyx-layout.php';
+require __DIR__ . '/includes/site-layout.php';
 
 $error = '';
 $register = ($_GET['mode'] ?? '') === 'register';
@@ -115,68 +115,68 @@ if (is_post()) {
 
 page_start('Your coffee account', '', false);
 ?>
-<section class="akmal-account-layout" aria-label="Coffee / Co. account access">
-    <div class="akmal-account-photo">
+<section class="portal-account-layout" aria-label="Coffee / Co. account access">
+    <div class="portal-account-photo">
         <img src="assets/images/<?= h($accountImage) ?>" alt="" fetchpriority="high">
-        <div class="akmal-account-photo-copy">
-            <p class="akmal-photo-eyebrow">GOOD COFFEE, EVERY DAY</p>
+        <div class="portal-account-photo-copy">
+            <p class="portal-photo-eyebrow">GOOD COFFEE, EVERY DAY</p>
             <h1>Your ritual, all together.</h1>
-            <p class="akmal-photo-subtitle">Save your favourites, track your orders, and make every cup count.</p>
+            <p class="portal-photo-subtitle">Save your favourites, track your orders, and make every cup count.</p>
         </div>
     </div>
-    <section class="akmal-auth-card" aria-label="Account access">
-        <nav class="akmal-auth-tabs" role="tablist" aria-label="Choose account action">
+    <section class="portal-auth-card" aria-label="Account access">
+        <nav class="portal-auth-tabs" role="tablist" aria-label="Choose account action">
             <a id="login-tab" role="tab" aria-controls="account-panel" aria-selected="<?= $register ? 'false' : 'true' ?>" tabindex="<?= $register ? '-1' : '0' ?>" href="login.php?mode=login<?= h($next) ?>"<?= !$register ? ' class="is-current"' : '' ?>>Login</a>
             <a id="register-tab" role="tab" aria-controls="account-panel" aria-selected="<?= $register ? 'true' : 'false' ?>" tabindex="<?= $register ? '0' : '-1' ?>" href="login.php?mode=register<?= h($next) ?>"<?= $register ? ' class="is-current"' : '' ?>>Register</a>
         </nav>
-        <div class="akmal-auth-content" id="account-panel" role="tabpanel" aria-labelledby="<?= $register ? 'register-tab' : 'login-tab' ?>">
-            <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
-            <?php if (isset($_GET['registered'])): ?><p class="akmal-alert akmal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
+        <div class="portal-auth-content" id="account-panel" role="tabpanel" aria-labelledby="<?= $register ? 'register-tab' : 'login-tab' ?>">
+            <?php if ($error !== ''): ?><p class="portal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
+            <?php if (isset($_GET['registered'])): ?><p class="portal-alert portal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
             <?php if (isset($_SESSION['user_id'])): ?>
                 <h2>You’re signed in</h2>
-                <p class="akmal-auth-description">Your next coffee order is just a click away.</p>
-                <a class="sf-btn sf-btn-dark akmal-auth-submit" href="<?= $checkout ? 'shop/checkout.php' : ($orders ? 'shop/orders.php' : 'shop/checkout.php') ?>"><?= $orders ? 'View my orders' : ($checkout ? 'Continue to checkout' : 'Continue shopping') ?> <span aria-hidden="true">→</span></a>
+                <p class="portal-auth-description">Your next coffee order is just a click away.</p>
+                <a class="sf-btn sf-btn-dark portal-auth-submit" href="<?= $checkout ? 'shop/checkout.php' : ($orders ? 'shop/orders.php' : 'shop/checkout.php') ?>"><?= $orders ? 'View my orders' : ($checkout ? 'Continue to checkout' : 'Continue shopping') ?> <span aria-hidden="true">→</span></a>
             <?php else: ?>
                 <h2><?= $register ? 'Create your account' : 'Welcome back' ?></h2>
-                <p class="akmal-auth-description"><?= $register ? 'Create an account for your orders and saved coffees.' : 'Sign in to see your orders and saved coffees.' ?></p>
-                <form method="post" class="akmal-auth-form">
+                <p class="portal-auth-description"><?= $register ? 'Create an account for your orders and saved coffees.' : 'Sign in to see your orders and saved coffees.' ?></p>
+                <form method="post" class="portal-auth-form">
                     <?= csrf_field() ?>
                     <?php if ($register): ?>
-                        <div class="akmal-field"><label for="account-name">Name</label><input id="account-name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" value="<?= h($name) ?>" required></div>
+                        <div class="portal-field"><label for="account-name">Name</label><input id="account-name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" value="<?= h($name) ?>" required></div>
                     <?php endif; ?>
-                    <div class="akmal-field"><label for="account-email">Email</label><input id="account-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" value="<?= h($email) ?>" required></div>
-                    <div class="akmal-field">
+                    <div class="portal-field"><label for="account-email">Email</label><input id="account-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" value="<?= h($email) ?>" required></div>
+                    <div class="portal-field">
                         <label for="account-password">Password</label>
-                        <div class="akmal-password-control">
+                        <div class="portal-password-control">
                             <input id="account-password" type="password" name="password" maxlength="72" placeholder="<?= $register ? 'Create a password' : 'Enter your password' ?>" autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required>
-                            <button class="akmal-password-toggle" type="button" aria-controls="account-password" aria-pressed="false">Show</button>
+                            <button class="portal-password-toggle" type="button" aria-controls="account-password" aria-pressed="false">Show</button>
                         </div>
                     </div>
                     <?php if ($register): ?>
-                        <div class="akmal-field">
+                        <div class="portal-field">
                             <label for="account-confirm-password">Confirm password</label>
-                            <div class="akmal-password-control">
+                            <div class="portal-password-control">
                                 <input id="account-confirm-password" type="password" name="confirm_password" maxlength="72" placeholder="Re-enter your password" autocomplete="new-password" required>
-                                <button class="akmal-password-toggle" type="button" aria-controls="account-confirm-password" aria-pressed="false">Show</button>
+                                <button class="portal-password-toggle" type="button" aria-controls="account-confirm-password" aria-pressed="false">Show</button>
                             </div>
                         </div>
-                        <p class="akmal-password-hint">Use at least 8 characters for your password.</p>
-                        <label class="akmal-check-row akmal-terms-row" for="accept-terms"><input id="accept-terms" type="checkbox" name="accept_terms" value="1" required> <span>I agree to the Coffee / Co. account terms.</span></label>
+                        <p class="portal-password-hint">Use at least 8 characters for your password.</p>
+                        <label class="portal-check-row portal-terms-row" for="accept-terms"><input id="accept-terms" type="checkbox" name="accept_terms" value="1" required> <span>I agree to the Coffee / Co. account terms.</span></label>
                     <?php else: ?>
-                        <div class="akmal-account-options">
-                            <label class="akmal-check-row" for="remember-me"><input id="remember-me" type="checkbox" name="remember" value="1"> <span>Remember me</span></label>
+                        <div class="portal-account-options">
+                            <label class="portal-check-row" for="remember-me"><input id="remember-me" type="checkbox" name="remember" value="1"> <span>Remember me</span></label>
                             <a href="contact.php">Need help signing in? Contact us</a>
                         </div>
                     <?php endif; ?>
-                    <button class="sf-btn sf-btn-dark akmal-auth-submit" type="submit"><?= $register ? 'Create account' : 'Sign in' ?> <span aria-hidden="true">→</span></button>
+                    <button class="sf-btn sf-btn-dark portal-auth-submit" type="submit"><?= $register ? 'Create account' : 'Sign in' ?> <span aria-hidden="true">→</span></button>
                 </form>
-                <?php if (!$register): ?><p class="akmal-auth-switch">New here? <a href="login.php?mode=register<?= h($next) ?>">Create an account</a></p><?php endif; ?>
+                <?php if (!$register): ?><p class="portal-auth-switch">New here? <a href="login.php?mode=register<?= h($next) ?>">Create an account</a></p><?php endif; ?>
             <?php endif; ?>
         </div>
     </section>
 </section>
 <script>
-document.querySelectorAll('.akmal-password-toggle').forEach(function (toggle) {
+document.querySelectorAll('.portal-password-toggle').forEach(function (toggle) {
     toggle.addEventListener('click', function () {
         var password = document.getElementById(toggle.getAttribute('aria-controls'));
         var visible = password.type === 'password';
@@ -185,7 +185,7 @@ document.querySelectorAll('.akmal-password-toggle').forEach(function (toggle) {
         toggle.setAttribute('aria-pressed', visible ? 'true' : 'false');
     });
 });
-document.querySelectorAll('.akmal-auth-tabs [role="tab"]').forEach(function (tab, index, tabs) {
+document.querySelectorAll('.portal-auth-tabs [role="tab"]').forEach(function (tab, index, tabs) {
     tab.addEventListener('keydown', function (event) {
         var destination = null;
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {

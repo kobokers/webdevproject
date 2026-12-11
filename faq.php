@@ -1,7 +1,7 @@
 
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
-require_once __DIR__ . '/includes/onyx-layout.php';
+require_once __DIR__ . '/includes/site-layout.php';
 
 page_start('Frequently Asked Questions');
 ?>
