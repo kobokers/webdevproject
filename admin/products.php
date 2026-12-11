@@ -78,49 +78,78 @@ if (is_post()) {
     $editing = true;
 }
 
-$products = db()->query('SELECT id, name, category, price, sale_price, stock, is_active FROM products ORDER BY name, id');
+$products = db()->query('SELECT id, name, category, price, sale_price, stock, is_active FROM products ORDER BY name, id')->fetchAll();
+$activeProducts = count(array_filter($products, static fn(array $row): bool => (bool)$row['is_active']));
+$lowStockProducts = count(array_filter($products, static fn(array $row): bool => (bool)$row['is_active'] && (int)$row['stock'] > 0 && (int)$row['stock'] <= 5));
 page_start('Admin products', '../');
 ?>
-<h2><?= $editing ? 'Edit product' : 'Add product' ?></h2>
-<?php if ($error !== ''): ?><p role="alert"><?= h($error) ?></p><?php endif; ?>
-<form method="post" action="products.php" class="fields">
-    <?= csrf_field() ?>
-    <input type="hidden" name="id" value="<?= h($product['id']) ?>">
-    <label>Name <input name="name" maxlength="120" value="<?= h($product['name']) ?>" required></label>
-    <label>Category <input name="category" maxlength="80" value="<?= h($product['category']) ?>" required></label>
-    <label>Description <textarea name="description" maxlength="5000" required><?= h($product['description']) ?></textarea></label>
-    <label>Price (RM) <input name="price" type="number" min="0.01" max="99999999.99" step="0.01" value="<?= h($product['price']) ?>" required></label>
-    <label>Sale price (RM, optional) <input name="sale_price" type="number" min="0.01" max="99999999.99" step="0.01" value="<?= h($product['sale_price']) ?>"></label>
-    <label>Stock <input name="stock" type="number" min="0" max="1000000" value="<?= h($product['stock']) ?>" required></label>
-    <label>Image path (optional) <input name="image_path" maxlength="255" value="<?= h($product['image_path']) ?>"></label>
-    <label><input name="is_featured" type="checkbox" value="1" <?= $product['is_featured'] ? 'checked' : '' ?>> Featured</label>
-    <label><input name="is_active" type="checkbox" value="1" <?= $product['is_active'] ? 'checked' : '' ?>> Available in shop</label>
-    <button name="action" value="save">Save product</button>
-    <?php if ($editing): ?><a href="products.php">Cancel editing</a><?php endif; ?>
-</form>
-<h2>Inventory</h2>
-<div class="table-wrap">
-    <table>
-        <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price (RM)</th><th scope="col">Stock</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
-        <tbody>
-        <?php foreach ($products as $row): ?>
-            <tr>
-                <th scope="row"><?= h($row['name']) ?></th>
-                <td><?= h($row['category']) ?></td><td><?= h($row['sale_price'] ?? $row['price']) ?></td>
-                <td><?= h($row['stock']) ?></td><td><?= $row['is_active'] ? 'Active' : 'Archived' ?></td>
-                <td>
-                    <a href="?edit=<?= h($row['id']) ?>">Edit</a>
-                    <?php if ($row['is_active']): ?>
-                        <form method="post" action="products.php">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="id" value="<?= h($row['id']) ?>">
-                            <button name="action" value="archive">Archive</button>
-                        </form>
-                    <?php endif; ?>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+<div class="akmal-admin-intro">
+    <p class="akmal-eyebrow">STOREFRONT CONTROL</p>
+    <p class="akmal-page-lede">Keep your coffee catalogue current, clear, and ready for customers.</p>
+</div>
+<section class="akmal-admin-stats" aria-label="Catalogue summary">
+    <article><span>Catalogue items</span><strong><?= count($products) ?></strong></article>
+    <article><span>Active in shop</span><strong><?= $activeProducts ?></strong></article>
+    <article><span>Running low</span><strong><?= $lowStockProducts ?></strong></article>
+</section>
+<div class="akmal-admin-grid">
+    <section class="akmal-panel akmal-product-editor">
+        <div class="akmal-panel-heading">
+            <div><p class="akmal-eyebrow"><?= $editing ? 'UPDATE LISTING' : 'CATALOGUE' ?></p><h2><?= $editing ? 'Edit product' : 'Add a product' ?></h2></div>
+            <?php if ($editing): ?><span class="akmal-edit-badge">Editing</span><?php endif; ?>
+        </div>
+        <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
+        <form method="post" action="products.php" class="akmal-product-form">
+            <?= csrf_field() ?>
+            <input type="hidden" name="id" value="<?= h($product['id']) ?>">
+            <label class="akmal-span-two">Product name <input name="name" maxlength="120" placeholder="e.g. House Blend" value="<?= h($product['name']) ?>" required></label>
+            <label>Category <input name="category" maxlength="80" placeholder="Whole Bean" value="<?= h($product['category']) ?>" required></label>
+            <label>Stock <input name="stock" type="number" min="0" max="1000000" value="<?= h($product['stock']) ?>" required></label>
+            <label>Price (RM) <input name="price" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="36.00" value="<?= h($product['price']) ?>" required></label>
+            <label>Sale price (RM) <input name="sale_price" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="Optional" value="<?= h($product['sale_price']) ?>"></label>
+            <label class="akmal-span-two">Description <textarea name="description" maxlength="5000" placeholder="Describe the roast, flavour, and format." required><?= h($product['description']) ?></textarea></label>
+            <label class="akmal-span-two">Image path <input name="image_path" maxlength="255" placeholder="assets/images/house-blend.jpg" value="<?= h($product['image_path']) ?>"></label>
+            <div class="akmal-checkboxes akmal-span-two">
+                <label><input name="is_featured" type="checkbox" value="1" <?= $product['is_featured'] ? 'checked' : '' ?>> Feature on home page</label>
+                <label><input name="is_active" type="checkbox" value="1" <?= $product['is_active'] ? 'checked' : '' ?>> Available in shop</label>
+            </div>
+            <div class="akmal-form-actions akmal-span-two">
+                <button class="akmal-button" name="action" value="save"><?= $editing ? 'Save changes' : 'Add product' ?><span aria-hidden="true">→</span></button>
+                <?php if ($editing): ?><a class="akmal-text-link" href="products.php">Cancel editing</a><?php endif; ?>
+            </div>
+        </form>
+    </section>
+
+    <section class="akmal-panel akmal-inventory-panel">
+        <div class="akmal-panel-heading">
+            <div><p class="akmal-eyebrow">LIVE CATALOGUE</p><h2>Inventory</h2></div>
+            <span class="akmal-inventory-count"><?= count($products) ?> items</span>
+        </div>
+        <div class="table-wrap akmal-inventory-table">
+            <table>
+                <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Status</th><th scope="col"><span class="akmal-sr-only">Actions</span></th></tr></thead>
+                <tbody>
+                <?php foreach ($products as $row): ?>
+                    <tr>
+                        <th scope="row"><span class="akmal-product-name"><?= h($row['name']) ?></span></th>
+                        <td><?= h($row['category']) ?></td><td>RM <?= h($row['sale_price'] ?? $row['price']) ?></td>
+                        <td><?= h($row['stock']) ?></td>
+                        <td><span class="akmal-status <?= $row['is_active'] ? 'is-active' : 'is-archived' ?>"><?= $row['is_active'] ? 'Active' : 'Archived' ?></span></td>
+                        <td class="akmal-actions">
+                            <a class="akmal-text-link" href="?edit=<?= h($row['id']) ?>">Edit</a>
+                            <?php if ($row['is_active']): ?>
+                                <form method="post" action="products.php">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= h($row['id']) ?>">
+                                    <button class="akmal-archive-button" name="action" value="archive" aria-label="Archive <?= h($row['name']) ?>">Archive</button>
+                                </form>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 <?php page_end(); ?>
