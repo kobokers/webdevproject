@@ -114,31 +114,52 @@ if ($cart) {
 
 page_start('Checkout', '../');
 ?>
-<?php if ($error !== ''): ?><p role="alert"><?= h($error) ?></p><?php endif; ?>
+<p class="akmal-page-lede">Review your coffee and add a delivery address to place your order.</p>
+<?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
 <?php if (isset($_GET['placed']) && $receipt !== null): ?>
-    <p role="status">Order #<?= h($receipt) ?> was placed.</p>
-<?php elseif (!$cart): ?>
-    <p>Your cart is empty.</p>
+    <section class="akmal-order-confirmation" role="status">
+        <span class="akmal-confirmation-mark" aria-hidden="true">✓</span>
+        <div><p class="akmal-eyebrow">ORDER CONFIRMED</p><h2>Your coffee is on its way.</h2><p>Order #<?= h($receipt) ?> was placed successfully. Thanks for choosing Coffee / Co.</p></div>
+        <a class="akmal-button akmal-button-light" href="../deals.php">Keep shopping <span aria-hidden="true">→</span></a>
+    </section>
 <?php endif; ?>
-<?php if (is_file(__DIR__ . '/cart.php')): ?><p><a href="cart.php">Back to cart</a></p><?php endif; ?>
+<?php if (!$cart && !isset($_GET['placed'])): ?>
+    <section class="akmal-empty-cart">
+        <span class="akmal-empty-icon" aria-hidden="true">☕</span>
+        <h2>Your cart is taking a coffee break.</h2>
+        <p>Find something freshly roasted and we’ll save it here.</p>
+        <a class="akmal-button" href="../deals.php">Browse the shop <span aria-hidden="true">→</span></a>
+    </section>
+<?php endif; ?>
+<?php if (is_file(__DIR__ . '/cart.php')): ?><p class="akmal-back-link"><a href="cart.php">← Back to cart</a></p><?php endif; ?>
 <?php if ($lines): ?>
-    <div class="table-wrap">
-        <table>
-            <thead><tr><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Subtotal (RM)</th></tr></thead>
-            <tbody>
-            <?php foreach ($lines as $line): ?>
-                <tr><th scope="row"><?= h($line['name']) ?></th><td><?= h($line['quantity']) ?></td><td><?= h(money($line['line_cents'])) ?></td></tr>
-            <?php endforeach; ?>
-            </tbody>
-            <tfoot><tr><th scope="row" colspan="2">Total (RM)</th><td><?= h(money($total)) ?></td></tr></tfoot>
-        </table>
+    <div class="akmal-checkout-grid">
+        <section class="akmal-panel akmal-order-panel">
+            <div class="akmal-panel-heading"><div><p class="akmal-eyebrow">YOUR SELECTION</p><h2>Order summary</h2></div><span class="akmal-inventory-count"><?= count($lines) ?> <?= count($lines) === 1 ? 'item' : 'items' ?></span></div>
+            <div class="table-wrap akmal-order-table">
+                <table>
+                    <thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Subtotal</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($lines as $line): ?>
+                        <tr><th scope="row"><?= h($line['name']) ?></th><td><?= h($line['quantity']) ?></td><td>RM <?= h(money($line['line_cents'])) ?></td></tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                    <tfoot><tr><th scope="row" colspan="2">Total</th><td>RM <?= h(money($total)) ?></td></tr></tfoot>
+                </table>
+            </div>
+            <p class="akmal-order-note"><span aria-hidden="true">✓</span> Your order total is confirmed before checkout.</p>
+        </section>
+        <section class="akmal-panel akmal-delivery-panel">
+            <div class="akmal-panel-heading"><div><p class="akmal-eyebrow">DELIVERY DETAILS</p><h2>Where should we send it?</h2></div></div>
+            <form method="post" action="checkout.php" class="akmal-delivery-form">
+                <?= csrf_field() ?>
+                <input type="hidden" name="quote" value="<?= h($quote) ?>">
+                <label>Recipient name <input name="recipient" autocomplete="shipping name" maxlength="100" value="<?= h($recipient) ?>" placeholder="Name for delivery" required></label>
+                <label>Shipping address <textarea name="shipping_address" autocomplete="shipping street-address" maxlength="500" placeholder="House number, street, area" required><?= h($address) ?></textarea></label>
+                <button class="akmal-button">Place order <span aria-hidden="true">→</span></button>
+                <p class="akmal-secure-note"><span aria-hidden="true">▣</span> Your delivery details are used to fulfil this order.</p>
+            </form>
+        </section>
     </div>
-    <form method="post" action="checkout.php" class="fields">
-        <?= csrf_field() ?>
-        <input type="hidden" name="quote" value="<?= h($quote) ?>">
-        <label>Recipient <input name="recipient" autocomplete="shipping name" maxlength="100" value="<?= h($recipient) ?>" required></label>
-        <label>Shipping address <textarea name="shipping_address" autocomplete="shipping street-address" maxlength="500" required><?= h($address) ?></textarea></label>
-        <button>Place order</button>
-    </form>
 <?php endif; ?>
 <?php page_end(); ?>

@@ -11,6 +11,12 @@ function page_start(string $title, string $root = ''): void
     }
 
     $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $pageClass = match ($currentScript) {
+        'login.php' => 'akmal-account-page',
+        'products.php' => 'akmal-admin-page',
+        'checkout.php' => 'akmal-checkout-page',
+        default => '',
+    };
     $cartHref = is_file(__DIR__ . '/../shop/cart.php')
         ? $root . 'shop/cart.php'
         : $root . 'shop/checkout.php';
@@ -26,8 +32,9 @@ function page_start(string $title, string $root = ''): void
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= h($root) ?>assets/css/onyx.css">
     <link rel="stylesheet" href="<?= h($root) ?>assets/css/storefront.css">
+    <?php if ($pageClass !== ''): ?><link rel="stylesheet" href="<?= h($root) ?>assets/css/akmal-portal.css"><?php endif; ?>
 </head>
-<body>
+<body<?= $pageClass !== '' ? ' class="' . h($pageClass) . '"' : '' ?>>
 <header class="sf-header">
     <nav class="sf-nav" aria-label="Main navigation">
         <a href="<?= h($root) ?>index.php" class="sf-brand">COFFEE / CO.</a>

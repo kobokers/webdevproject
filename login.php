@@ -70,25 +70,37 @@ if (is_post()) {
 
 page_start($register ? 'Create an account' : 'Sign in');
 ?>
-<?php if (isset($_SESSION['user_id'])): ?>
-    <p>You are signed in. <a href="shop/checkout.php">Go to checkout</a>.</p>
-<?php else: ?>
-    <?php if ($error !== ''): ?><p role="alert"><?= h($error) ?></p><?php endif; ?>
-    <?php if (isset($_GET['registered'])): ?><p>Account created. Sign in to continue.</p><?php endif; ?>
-    <form method="post" class="fields">
-        <?= csrf_field() ?>
-        <?php if ($register): ?>
-            <label>Name <input name="name" autocomplete="name" maxlength="100" value="<?= h($name) ?>" required></label>
+<p class="akmal-page-lede">Your coffee routine, saved orders, and favourite roasts in one place.</p>
+<section class="akmal-auth-layout" aria-label="Account access">
+    <div class="akmal-auth-story">
+        <p class="akmal-eyebrow"><?= $register ? 'A BETTER CUP STARTS HERE' : 'GOOD TO SEE YOU AGAIN' ?></p>
+        <h2><?= $register ? 'Make every morning yours.' : 'Your next great cup is waiting.' ?></h2>
+        <p><?= $register ? 'Create an account to keep your orders and coffee picks together.' : 'Sign in to pick up where your daily ritual left off.' ?></p>
+        <span class="akmal-auth-note">Freshly roasted. Thoughtfully sourced. Made for your everyday.</span>
+    </div>
+    <div class="akmal-auth-panel">
+        <p class="akmal-eyebrow"><?= $register ? 'JOIN COFFEE / CO.' : 'YOUR ACCOUNT' ?></p>
+        <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
+        <?php if (isset($_GET['registered'])): ?><p class="akmal-alert akmal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <p class="akmal-signed-in">You’re signed in. Your next coffee order is just a click away.</p>
+            <a class="akmal-button" href="shop/checkout.php">Continue to checkout <span aria-hidden="true">→</span></a>
+        <?php else: ?>
+            <form method="post" class="akmal-auth-form">
+                <?= csrf_field() ?>
+                <?php if ($register): ?>
+                    <label>Name <input name="name" autocomplete="name" maxlength="100" value="<?= h($name) ?>" required></label>
+                <?php endif; ?>
+                <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" value="<?= h($email) ?>" required></label>
+                <label>Password <input type="password" name="password" maxlength="72"
+                    autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required></label>
+                <button class="akmal-button"><?= $register ? 'Create account' : 'Sign in' ?><span aria-hidden="true">→</span></button>
+            </form>
+            <p class="akmal-auth-switch">
+                <?php if ($register): ?>Already have an account? <a href="login.php?mode=login<?= h($next) ?>">Sign in</a>
+                <?php else: ?>New to Coffee / Co.? <a href="login.php?mode=register<?= h($next) ?>">Create an account</a><?php endif; ?>
+            </p>
         <?php endif; ?>
-        <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" value="<?= h($email) ?>" required></label>
-        <label>Password <input type="password" name="password" maxlength="72"
-            autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required></label>
-        <button><?= $register ? 'Register' : 'Sign in' ?></button>
-    </form>
-    <?php if ($register): ?>
-        <p><a href="login.php?mode=login<?= h($next) ?>">Sign in</a></p>
-    <?php else: ?>
-        <p><a href="login.php?mode=register<?= h($next) ?>">Create an account</a></p>
-    <?php endif; ?>
-<?php endif; ?>
+    </div>
+</section>
 <?php page_end(); ?>
