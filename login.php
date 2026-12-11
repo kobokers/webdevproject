@@ -35,12 +35,17 @@ if (is_post()) {
     $email = strtolower(trim(post('email')));
     $name = trim(post('name'));
     $password = post('password');
+    $confirmPassword = post('confirm_password');
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254
         || strlen($password) > 72 || str_contains($password, "\0")) {
         $error = 'Enter a valid email and password of at most 72 bytes.';
     } elseif ($register) {
-        if ($name === '' || strlen($name) > 100 || strlen($password) < 8) {
-            $error = 'Enter a name and a password with at least 8 characters.';
+        if ($name === '' || strlen($name) > 100) {
+            $error = 'Enter your name using no more than 100 characters.';
+        } elseif (strlen($password) < 8) {
+            $error = 'Use at least 8 characters for your password.';
+        } elseif (!hash_equals($password, $confirmPassword)) {
+            $error = 'The passwords do not match.';
         } else {
             try {
                 $query = db()->prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)');
@@ -68,38 +73,39 @@ if (is_post()) {
     }
 }
 
-page_start($register ? 'Create an account' : 'Sign in');
+page_start('Your coffee account');
 ?>
-<p class="akmal-page-lede">Your coffee routine, saved orders, and favourite roasts in one place.</p>
-<section class="akmal-auth-layout" aria-label="Account access">
-    <div class="akmal-auth-story">
-        <p class="akmal-eyebrow"><?= $register ? 'A BETTER CUP STARTS HERE' : 'GOOD TO SEE YOU AGAIN' ?></p>
-        <h2><?= $register ? 'Make every morning yours.' : 'Your next great cup is waiting.' ?></h2>
-        <p><?= $register ? 'Create an account to keep your orders and coffee picks together.' : 'Sign in to pick up where your daily ritual left off.' ?></p>
-        <span class="akmal-auth-note">Freshly roasted. Thoughtfully sourced. Made for your everyday.</span>
-    </div>
-    <div class="akmal-auth-panel">
-        <p class="akmal-eyebrow"><?= $register ? 'JOIN COFFEE / CO.' : 'YOUR ACCOUNT' ?></p>
+<div class="akmal-account-intro">
+    <p class="akmal-page-lede">Save your favourites, track your orders, and make every cup count.</p>
+</div>
+<section class="akmal-auth-card" aria-label="Account access">
+    <nav class="akmal-auth-tabs" aria-label="Choose account action">
+        <a href="login.php?mode=login<?= h($next) ?>"<?= !$register ? ' class="is-current" aria-current="page"' : '' ?>>Login</a>
+        <a href="login.php?mode=register<?= h($next) ?>"<?= $register ? ' class="is-current" aria-current="page"' : '' ?>>Register</a>
+    </nav>
+    <div class="akmal-auth-content">
         <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
         <?php if (isset($_GET['registered'])): ?><p class="akmal-alert akmal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
         <?php if (isset($_SESSION['user_id'])): ?>
+            <h2>You’re signed in</h2>
             <p class="akmal-signed-in">You’re signed in. Your next coffee order is just a click away.</p>
             <a class="akmal-button" href="shop/checkout.php">Continue to checkout <span aria-hidden="true">→</span></a>
         <?php else: ?>
+            <h2><?= $register ? 'Create your account' : 'Welcome back' ?></h2>
             <form method="post" class="akmal-auth-form">
                 <?= csrf_field() ?>
                 <?php if ($register): ?>
-                    <label>Name <input name="name" autocomplete="name" maxlength="100" value="<?= h($name) ?>" required></label>
+                    <label>Full name <input name="name" autocomplete="name" maxlength="100" placeholder="Your full name" value="<?= h($name) ?>" required></label>
                 <?php endif; ?>
-                <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" value="<?= h($email) ?>" required></label>
-                <label>Password <input type="password" name="password" maxlength="72"
+                <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" value="<?= h($email) ?>" required></label>
+                <label>Password <input type="password" name="password" maxlength="72" placeholder="<?= $register ? 'Create a password' : 'Enter your password' ?>"
                     autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required></label>
-                <button class="akmal-button"><?= $register ? 'Create account' : 'Sign in' ?><span aria-hidden="true">→</span></button>
+                <?php if ($register): ?>
+                    <label>Confirm password <input type="password" name="confirm_password" maxlength="72" placeholder="Re-enter your password" autocomplete="new-password" required></label>
+                    <p class="akmal-password-hint">Use at least 8 characters for your password.</p>
+                <?php endif; ?>
+                <button class="akmal-button"><?= $register ? 'Register' : 'Login' ?></button>
             </form>
-            <p class="akmal-auth-switch">
-                <?php if ($register): ?>Already have an account? <a href="login.php?mode=login<?= h($next) ?>">Sign in</a>
-                <?php else: ?>New to Coffee / Co.? <a href="login.php?mode=register<?= h($next) ?>">Create an account</a><?php endif; ?>
-            </p>
         <?php endif; ?>
     </div>
 </section>
