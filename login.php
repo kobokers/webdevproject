@@ -5,6 +5,7 @@ require __DIR__ . '/includes/onyx-layout.php';
 
 $error = '';
 $register = ($_GET['mode'] ?? '') === 'register';
+$accountImage = $register ? 'house-blend.jpg' : 'sumatra-dark-roast.jpg';
 $checkout = ($_GET['next'] ?? '') === 'checkout';
 $next = $checkout ? '&next=checkout' : '';
 $email = '';
@@ -79,7 +80,7 @@ page_start('Your coffee account', '', false);
 ?>
 <section class="akmal-account-layout" aria-label="Coffee / Co. account access">
     <div class="akmal-account-photo">
-        <img src="assets/images/hero-coffee.jpg" alt="">
+        <img src="assets/images/<?= h($accountImage) ?>" alt="" fetchpriority="high">
         <div class="akmal-account-photo-copy">
             <p class="akmal-photo-eyebrow">GOOD COFFEE, EVERY DAY</p>
             <h1>Your ritual, all together.</h1>
