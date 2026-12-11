@@ -110,8 +110,7 @@ function page_end(bool $includeFooter = false): void
             </div>
             <div>
                 <h3 class="sf-footer-heading">Store hours</h3>
-                <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
-                <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
+                <p class="sf-footer-hours">Opening hours to be confirmed.</p>
                 <p class="sf-footer-hours"><a href="<?= h($root) ?>contact.php">Locations &amp; contact</a></p>
             </div>
             <div>
