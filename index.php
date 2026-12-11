@@ -251,6 +251,7 @@ page_start('Home');
                 <ul class="sf-footer-list">
                     <li><a href="deals.php">Shop all coffee</a></li>
                     <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
+                    <li><a href="faq.php">FAQ &amp; Shipping</a></li>
                     <li><a href="index.php">Brew guides</a></li>
                     <li><a href="index.php">Our story</a></li>
                 </ul>

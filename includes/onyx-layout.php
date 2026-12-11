@@ -51,6 +51,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
             <?php else: ?>
             <a href="<?= h($root) ?>index.php" class="sf-nav-link<?= $currentScript === 'index.php' ? ' is-active' : '' ?>">Home</a>
             <a href="<?= h($root) ?>deals.php" class="sf-nav-link<?= $currentScript === 'deals.php' ? ' is-active' : '' ?>">Shop</a>
+            <a href="<?= h($root) ?>faq.php" class="sf-nav-link">FAQ &amp; Shipping</a>
             <a href="<?= h($root) ?>index.php#brew-guides" class="sf-nav-link">Brew Guides</a>
             <a href="<?= h($root) ?>index.php#our-story" class="sf-nav-link">Our Story</a>
             <a href="<?= h($root) ?>index.php#locations-contact" class="sf-nav-link">Locations &amp; Contact</a>
@@ -102,6 +103,7 @@ function page_end(bool $includeFooter = false): void
                 <ul class="sf-footer-list">
                     <li><a href="<?= h($root) ?>deals.php">Shop all coffee</a></li>
                     <li><a href="<?= h($root) ?>deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
+                    <li><a href="<?= h($root) ?>faq.php">FAQ &amp; Shipping</a></li>
                     <li><a href="<?= h($root) ?>index.php#brew-guides">Brew guides</a></li>
                     <li><a href="<?= h($root) ?>index.php#our-story">Our story</a></li>
                 </ul>
