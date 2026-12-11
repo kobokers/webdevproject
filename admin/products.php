@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/onyx-layout.php';
+require_once __DIR__ . '/../includes/storefront-helpers.php';
 require_admin();
 
 $error = '';
@@ -46,25 +47,58 @@ if (is_post()) {
             || cents($sale) < 1 || cents($sale) >= cents($product['price']))) || $stock === false) {
         $error = 'Enter a positive price, a lower positive sale price if applicable, and valid stock.';
     } elseif ($image !== '' && (strlen($image) > 255
-        || !preg_match('~^assets/images/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:jpe?g|png|webp|gif)$~iD', $image))) {
-        $error = 'Use a project image path such as assets/images/house-blend.jpg.';
+        || !preg_match('~^(?:assets/images/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:jpe?g|png|webp|gif)|uploads/products/[a-f0-9]{32}\.(?:jpe?g|png|webp))$~iD', $image))) {
+        $error = 'The saved product image path is invalid. Choose a new image file.';
     } else {
-        $values = [
-            $product['name'], $product['description'], $product['category'], $product['price'],
-            $sale === '' ? null : $sale, $stock, $image === '' ? null : $image,
-            $product['is_featured'], $product['is_active'],
-        ];
-        if ($editing) {
-            $query = db()->prepare('UPDATE products SET name = ?, description = ?, category = ?, price = ?,
-                sale_price = ?, stock = ?, image_path = ?, is_featured = ?, is_active = ? WHERE id = ?');
-            $values[] = $id;
-        } else {
-            $query = db()->prepare('INSERT INTO products
-                (name, description, category, price, sale_price, stock, image_path, is_featured, is_active)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $upload = $_FILES['image_file'] ?? null;
+        if (is_array($upload) && ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                $error = 'The image could not be uploaded. Choose a JPG, PNG, or WebP image under 5 MB.';
+            } elseif (!isset($upload['tmp_name'], $upload['size']) || !is_uploaded_file($upload['tmp_name'])
+                || (int)$upload['size'] < 1 || (int)$upload['size'] > 5 * 1024 * 1024) {
+                $error = 'Choose an image file under 5 MB.';
+            } else {
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+                $mime = $finfo->file($upload['tmp_name']);
+                $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+                if (!isset($extensions[$mime])) {
+                    $error = 'Use a JPG, PNG, or WebP image file.';
+                } else {
+                    $uploadDirectory = dirname(__DIR__) . '/uploads/products';
+                    if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                        $error = 'The product image folder is not writable.';
+                    } else {
+                        $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+                        if (!move_uploaded_file($upload['tmp_name'], $uploadDirectory . '/' . $filename)) {
+                            $error = 'The image could not be saved. Check the product image folder permissions.';
+                        } else {
+                            $image = 'uploads/products/' . $filename;
+                        }
+                    }
+                }
+            }
         }
-        $query->execute($values);
-        redirect('products.php');
+
+        if ($error !== '') {
+            // Keep the editor open so the admin can correct the upload or form values.
+        } else {
+            $values = [
+                $product['name'], $product['description'], $product['category'], $product['price'],
+                $sale === '' ? null : $sale, $stock, $image === '' ? null : $image,
+                $product['is_featured'], $product['is_active'],
+            ];
+            if ($editing) {
+                $query = db()->prepare('UPDATE products SET name = ?, description = ?, category = ?, price = ?,
+                    sale_price = ?, stock = ?, image_path = ?, is_featured = ?, is_active = ? WHERE id = ?');
+                $values[] = $id;
+            } else {
+                $query = db()->prepare('INSERT INTO products
+                    (name, description, category, price, sale_price, stock, image_path, is_featured, is_active)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            }
+            $query->execute($values);
+            redirect('products.php');
+        }
     }
 } elseif (isset($_GET['edit'])) {
     $id = filter_var($_GET['edit'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -78,7 +112,7 @@ if (is_post()) {
     $editing = true;
 }
 
-$products = db()->query('SELECT id, name, category, price, sale_price, stock, is_active FROM products ORDER BY name, id')->fetchAll();
+$products = db()->query('SELECT id, name, category, price, sale_price, stock, image_path, is_active FROM products ORDER BY name, id')->fetchAll();
 $activeProducts = count(array_filter($products, static fn(array $row): bool => (bool)$row['is_active']));
 $lowStockProducts = count(array_filter($products, static fn(array $row): bool => (bool)$row['is_active'] && (int)$row['stock'] > 0 && (int)$row['stock'] <= 5));
 page_start('Admin products', '../');
@@ -99,7 +133,7 @@ page_start('Admin products', '../');
             <?php if ($editing): ?><span class="akmal-edit-badge">Editing</span><?php endif; ?>
         </div>
         <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
-        <form method="post" action="products.php" class="akmal-product-form">
+        <form method="post" action="products.php" class="akmal-product-form" enctype="multipart/form-data">
             <?= csrf_field() ?>
             <input type="hidden" name="id" value="<?= h($product['id']) ?>">
             <label class="akmal-span-two">Product name <input name="name" maxlength="120" placeholder="e.g. House Blend" value="<?= h($product['name']) ?>" required></label>
@@ -108,7 +142,11 @@ page_start('Admin products', '../');
             <label>Price (RM) <input name="price" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="36.00" value="<?= h($product['price']) ?>" required></label>
             <label>Sale price (RM) <input name="sale_price" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="Optional" value="<?= h($product['sale_price']) ?>"></label>
             <label class="akmal-span-two">Description <textarea name="description" maxlength="5000" placeholder="Describe the roast, flavour, and format." required><?= h($product['description']) ?></textarea></label>
-            <label class="akmal-span-two">Image path <input name="image_path" maxlength="255" placeholder="assets/images/house-blend.jpg" value="<?= h($product['image_path']) ?>"></label>
+            <input type="hidden" name="image_path" value="<?= h($product['image_path']) ?>">
+            <?php $currentImage = sf_image($product['image_path']); ?>
+            <?php if ($currentImage !== ''): ?><div class="akmal-image-preview akmal-span-two"><img src="<?= h('../' . $currentImage) ?>" alt="Current image for <?= h($product['name']) ?>"><span>Current product image</span></div><?php endif; ?>
+            <label class="akmal-span-two">Product image <input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <p class="akmal-image-help akmal-span-two">Choose a JPG, PNG, or WebP image up to 5 MB.<?= $product['image_path'] !== '' ? ' Current image: ' . h(basename($product['image_path'])) . '. Upload a new file to replace it.' : '' ?></p>
             <div class="akmal-checkboxes akmal-span-two">
                 <label><input name="is_featured" type="checkbox" value="1" <?= $product['is_featured'] ? 'checked' : '' ?>> Feature on home page</label>
                 <label><input name="is_active" type="checkbox" value="1" <?= $product['is_active'] ? 'checked' : '' ?>> Available in shop</label>
@@ -131,7 +169,11 @@ page_start('Admin products', '../');
                 <tbody>
                 <?php foreach ($products as $row): ?>
                     <tr>
-                        <th scope="row"><span class="akmal-product-name"><?= h($row['name']) ?></span></th>
+                        <th scope="row"><span class="akmal-product-cell">
+                            <?php $rowImage = sf_image($row['image_path']); ?>
+                            <?php if ($rowImage !== ''): ?><img class="akmal-product-thumb" src="<?= h('../' . $rowImage) ?>" alt=""><?php else: ?><span class="akmal-product-thumb is-empty" aria-hidden="true"></span><?php endif; ?>
+                            <span class="akmal-product-name"><?= h($row['name']) ?></span>
+                        </span></th>
                         <td><?= h($row['category']) ?></td><td>RM <?= h($row['sale_price'] ?? $row['price']) ?></td>
                         <td><?= h($row['stock']) ?></td>
                         <td><span class="akmal-status <?= $row['is_active'] ? 'is-active' : 'is-archived' ?>"><?= $row['is_active'] ? 'Active' : 'Archived' ?></span></td>

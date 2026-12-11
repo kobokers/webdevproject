@@ -130,6 +130,13 @@ body.akmal-checkout-page main > h1:first-child {
 .akmal-product-form textarea,
 .akmal-delivery-form textarea { min-height: 112px; resize: vertical; }
 
+.akmal-image-help {
+    margin: -9px 0 0;
+    color: var(--akmal-muted);
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
 .akmal-button {
     display: inline-flex;
     min-height: 48px;
@@ -202,6 +209,11 @@ body.akmal-checkout-page main > h1:first-child {
 .akmal-inventory-table thead th { color: var(--akmal-muted); font-size: .67rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
 .akmal-inventory-table tbody tr:last-child th, .akmal-inventory-table tbody tr:last-child td { border-bottom: 0; }
 .akmal-product-name { font-size: .82rem; font-weight: 600; }
+.akmal-product-cell { display: flex; align-items: center; gap: 10px; }
+.akmal-product-thumb { display: block; width: 48px; height: 48px; flex: 0 0 48px; border: 1px solid var(--akmal-line); object-fit: cover; }
+.akmal-product-thumb.is-empty { background: var(--akmal-cream); }
+.akmal-image-preview { display: flex; align-items: center; gap: 12px; color: var(--akmal-muted); font-size: .8rem; }
+.akmal-image-preview img { display: block; width: 72px; height: 72px; border: 1px solid var(--akmal-line); object-fit: cover; }
 .akmal-status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .akmal-status::before { width: 7px; height: 7px; border-radius: 50%; background: #44825a; content: ''; }
 .akmal-status.is-archived::before { background: #a39789; }
