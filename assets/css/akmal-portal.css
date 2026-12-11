@@ -516,7 +516,7 @@ body.akmal-account-page main > h1:first-child { margin-bottom: 18px; }
 }
 .akmal-account-intro-copy { max-width: 540px; }
 .akmal-account-intro h2 { max-width: 520px; }
-.akmal-auth-card { width: min(100%, 640px); margin-top: -30px; }
+.akmal-auth-card { width: min(100%, 640px); margin: 24px auto 48px; }
 
 @media (max-width: 560px) {
     body.akmal-account-page main { padding-top: 26px; }
@@ -527,5 +527,5 @@ body.akmal-account-page main > h1:first-child { margin-bottom: 18px; }
         padding: 24px 20px 42px;
     }
     .akmal-account-intro h2 { max-width: 330px; }
-    .akmal-auth-card { margin-top: -26px; }
+    .akmal-auth-card { margin: 20px auto 32px; }
 }
