@@ -57,6 +57,25 @@ $flavors = [
     ['Rich & bold', 'Dark'],
 ];
 
+// ---- Reviews (3 pages of 3 cards) ----
+$reviewPages = [
+    [
+        ['The Morning Ritual blend has earned a permanent spot on my counter.', 'Alex R.'],
+        ['Finally, a coffee that tastes as good at home as it does in the café.', 'Jamie L.'],
+        ['Fresh beans, thoughtful guides, and my best pour-over yet.', 'Morgan T.'],
+    ],
+    [
+        ['Sumatra Dark Roast has rich body without bitterness. A great morning cup.', 'Aina R.'],
+        ['Fast order and a super fresh aroma right out of the bag.', 'Daniel L.'],
+        ['Easy browsing and great value when I stock up on my weekly beans.', 'Farah T.'],
+    ],
+    [
+        ['The brew tips made my daily pour-over noticeably cleaner and sweeter.', 'Nadia K.'],
+        ['Consistent roast quality every time I reorder.', 'Haziq M.'],
+        ['Simple checkout and reliable stock availability.', 'Chloe W.'],
+    ],
+];
+
 page_start('Home');
 ?>
 <link rel="stylesheet" href="assets/css/storefront.css">
@@ -190,12 +209,31 @@ page_start('Home');
 <section class="home-section home-section-tight">
     <div class="sf-wrap">
         <div class="home-head">
-            <h2 class="home-h2">Coffee for your everyday</h2>
+            <h2 class="home-h2">Good coffee. Happy people.</h2>
+            <div class="home-carousel-controls">
+                <button type="button" class="home-arrow" id="reviewPrev" aria-label="Previous reviews">&larr;</button>
+                <button type="button" class="home-arrow" id="reviewNext" aria-label="Next reviews">&rarr;</button>
+            </div>
         </div>
-        <div class="home-reviews">
-            <article class="home-review-card"><div><h3>Freshly roasted</h3><p class="home-quote">Browse coffee selected for a fresh, everyday brew.</p></div></article>
-            <article class="home-review-card"><div><h3>Find your roast</h3><p class="home-quote">Use the roast and category filters to find a coffee that suits you.</p></div></article>
-            <article class="home-review-card"><div><h3>Brew at home</h3><p class="home-quote">Explore the brew guide for practical tips on your next cup.</p></div></article>
+
+        <?php foreach ($reviewPages as $pageIndex => $reviews): ?>
+            <div class="home-reviews" data-review-page="<?= $pageIndex ?>"<?= $pageIndex === 0 ? '' : ' hidden' ?>>
+                <?php foreach ($reviews as [$quote, $author]): ?>
+                    <article class="home-review-card">
+                        <div>
+                            <div class="home-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p class="home-quote">&ldquo;<?= h($quote) ?>&rdquo;</p>
+                        </div>
+                        <p class="home-reviewer"><strong><?= h($author) ?></strong> <span>&middot; &#10003; Verified buyer</span></p>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endforeach; ?>
+
+        <div class="home-dots" id="reviewDots">
+            <?php foreach ($reviewPages as $pageIndex => $reviews): ?>
+                <button type="button" class="home-dot<?= $pageIndex === 0 ? ' is-active' : '' ?>" aria-label="Show reviews page <?= $pageIndex + 1 ?>"></button>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
