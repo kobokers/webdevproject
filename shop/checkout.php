@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/../includes/bootstrap.php';
-require __DIR__ . '/../includes/onyx-layout.php';
+require __DIR__ . '/../includes/site-layout.php';
 
 if (!isset($_SESSION['user_id'])) {
     redirect('../login.php?mode=login&next=checkout');
@@ -126,76 +126,76 @@ if ($cart) {
 
 page_start('Checkout', '../');
 ?>
-<?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
+<?php if ($error !== ''): ?><p class="portal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
 <?php if (isset($_GET['placed']) && $receipt !== null): ?>
-    <section class="akmal-order-confirmation" role="status">
-        <span class="akmal-confirmation-mark" aria-hidden="true">✓</span>
-        <div><p class="akmal-eyebrow">PICKUP CONFIRMED</p><h2>Your pickup order is confirmed.</h2><p>Order #<?= h($receipt) ?> is confirmed for café pickup. Pay at the counter when you collect it.</p></div>
-        <a class="akmal-button akmal-button-light" href="orders.php">View my orders <span aria-hidden="true">→</span></a>
+    <section class="portal-order-confirmation" role="status">
+        <span class="portal-confirmation-mark" aria-hidden="true">✓</span>
+        <div><p class="portal-eyebrow">PICKUP CONFIRMED</p><h2>Your pickup order is confirmed.</h2><p>Order #<?= h($receipt) ?> is confirmed for café pickup. Pay at the counter when you collect it.</p></div>
+        <a class="portal-button portal-button-light" href="orders.php">View my orders <span aria-hidden="true">→</span></a>
     </section>
 <?php endif; ?>
 <?php if (!$cart && !isset($_GET['placed'])): ?>
-    <section class="akmal-empty-cart">
+    <section class="portal-empty-cart">
         <h2>Your cart is taking a coffee break.</h2>
         <p>Find something freshly roasted and we’ll save it here.</p>
-        <a class="akmal-button" href="../deals.php">Browse the shop <span aria-hidden="true">→</span></a>
+        <a class="portal-button" href="../deals.php">Browse the shop <span aria-hidden="true">→</span></a>
     </section>
 <?php endif; ?>
-<?php if (is_file(__DIR__ . '/cart.php')): ?><p class="akmal-back-link"><a href="cart.php">← Back to cart</a></p><?php endif; ?>
+<?php if (is_file(__DIR__ . '/cart.php')): ?><p class="portal-back-link"><a href="cart.php">← Back to cart</a></p><?php endif; ?>
 <?php if ($lines): ?>
-    <ol class="akmal-checkout-steps" aria-label="Checkout progress">
-        <li class="is-complete"><span class="akmal-step-number" aria-hidden="true">✓</span><span class="akmal-step-label">Review order</span></li>
-        <li class="is-current" aria-current="step"><span class="akmal-step-number" aria-hidden="true">2</span><span class="akmal-step-label">Pickup details</span></li>
-        <li><span class="akmal-step-number" aria-hidden="true">3</span><span class="akmal-step-label">Confirmation</span></li>
+    <ol class="portal-checkout-steps" aria-label="Checkout progress">
+        <li class="is-complete"><span class="portal-step-number" aria-hidden="true">✓</span><span class="portal-step-label">Review order</span></li>
+        <li class="is-current" aria-current="step"><span class="portal-step-number" aria-hidden="true">2</span><span class="portal-step-label">Pickup details</span></li>
+        <li><span class="portal-step-number" aria-hidden="true">3</span><span class="portal-step-label">Confirmation</span></li>
     </ol>
-    <div class="akmal-checkout-grid akmal-cafe-checkout">
-        <section class="akmal-panel akmal-pickup-panel">
+    <div class="portal-checkout-grid portal-cafe-checkout">
+        <section class="portal-panel portal-pickup-panel">
             <h2>Pickup details</h2>
-            <div class="akmal-pickup-location"><span class="akmal-pickup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><strong>Collect at Coffee / Co.</strong><p>We’ll have your order ready at the café counter.</p></div></div>
-            <form method="post" action="checkout.php" class="akmal-delivery-form akmal-pickup-form" novalidate>
+            <div class="portal-pickup-location"><span class="portal-pickup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><strong>Collect at Coffee / Co.</strong><p>We’ll have your order ready at the café counter.</p></div></div>
+            <form method="post" action="checkout.php" class="portal-delivery-form portal-pickup-form" novalidate>
                 <?= csrf_field() ?>
                 <input type="hidden" name="quote" value="<?= h($quote) ?>">
-                <div class="akmal-checkout-field">
-                    <label for="pickup-name">Name for pickup <span class="akmal-required-marker" aria-hidden="true">*</span></label>
+                <div class="portal-checkout-field">
+                    <label for="pickup-name">Name for pickup <span class="portal-required-marker" aria-hidden="true">*</span></label>
                     <input id="pickup-name" name="recipient" autocomplete="name" maxlength="100" value="<?= h($recipient) ?>" placeholder="Name to call at the counter" required aria-describedby="pickup-name-error"<?= $recipientError !== '' ? ' aria-invalid="true"' : '' ?>>
-                    <span class="akmal-field-error" id="pickup-name-error" role="alert"<?= $recipientError === '' ? ' hidden' : '' ?>><?= h($recipientError) ?></span>
+                    <span class="portal-field-error" id="pickup-name-error" role="alert"<?= $recipientError === '' ? ' hidden' : '' ?>><?= h($recipientError) ?></span>
                 </div>
-                <div class="akmal-checkout-field">
-                    <label for="pickup-phone">Phone number <span class="akmal-optional-label">OPTIONAL</span></label>
+                <div class="portal-checkout-field">
+                    <label for="pickup-phone">Phone number <span class="portal-optional-label">OPTIONAL</span></label>
                     <input id="pickup-phone" name="pickup_phone" type="tel" autocomplete="tel" maxlength="30" value="<?= h($pickupPhone) ?>" placeholder="So we can text you when it’s ready">
                 </div>
-                <div class="akmal-checkout-field">
-                    <label for="pickup-notes">Notes for the barista <span class="akmal-optional-label">OPTIONAL</span></label>
+                <div class="portal-checkout-field">
+                    <label for="pickup-notes">Notes for the barista <span class="portal-optional-label">OPTIONAL</span></label>
                     <textarea id="pickup-notes" name="pickup_notes" rows="3" maxlength="450" placeholder="Anything we should know about your order?"><?= h($pickupNotes) ?></textarea>
                 </div>
-                <button class="akmal-button"><span>Confirm pickup order <span aria-hidden="true">→</span></span></button>
+                <button class="portal-button"><span>Confirm pickup order <span aria-hidden="true">→</span></span></button>
             </form>
         </section>
-        <section class="akmal-panel akmal-order-panel" aria-label="Order summary">
-            <details class="akmal-summary-details" open>
-                <summary><span class="akmal-summary-title">Order summary</span><span class="akmal-summary-mobile-total">RM <?= h(money($total)) ?></span></summary>
-                <div class="akmal-summary-content">
-                    <p class="akmal-summary-item-count"><?= count($lines) ?> <?= count($lines) === 1 ? 'item' : 'items' ?></p>
-                    <ul class="akmal-summary-items">
+        <section class="portal-panel portal-order-panel" aria-label="Order summary">
+            <details class="portal-summary-details" open>
+                <summary><span class="portal-summary-title">Order summary</span><span class="portal-summary-mobile-total">RM <?= h(money($total)) ?></span></summary>
+                <div class="portal-summary-content">
+                    <p class="portal-summary-item-count"><?= count($lines) ?> <?= count($lines) === 1 ? 'item' : 'items' ?></p>
+                    <ul class="portal-summary-items">
                         <?php foreach ($lines as $line): ?>
-                            <li><div><strong><?= h($line['name']) ?></strong><span>Qty <?= h($line['quantity']) ?></span></div><span class="akmal-summary-price">RM <?= h(money($line['line_cents'])) ?></span></li>
+                            <li><div><strong><?= h($line['name']) ?></strong><span>Qty <?= h($line['quantity']) ?></span></div><span class="portal-summary-price">RM <?= h(money($line['line_cents'])) ?></span></li>
                         <?php endforeach; ?>
                     </ul>
-                    <dl class="akmal-summary-totals">
+                    <dl class="portal-summary-totals">
                         <div><dt>Subtotal</dt><dd>RM <?= h(money($total)) ?></dd></div>
-                        <div class="akmal-summary-grand-total"><dt>Total</dt><dd>RM <?= h(money($total)) ?></dd></div>
+                        <div class="portal-summary-grand-total"><dt>Total</dt><dd>RM <?= h(money($total)) ?></dd></div>
                     </dl>
-                    <div class="akmal-cafe-total-note"><span aria-hidden="true">✓</span><p><strong>Pay at pickup</strong><br>Your total is confirmed now. Pay at the café counter when you collect your order.</p></div>
+                    <div class="portal-cafe-total-note"><span aria-hidden="true">✓</span><p><strong>Pay at pickup</strong><br>Your total is confirmed now. Pay at the café counter when you collect your order.</p></div>
                 </div>
             </details>
         </section>
     </div>
     <script>
     (function () {
-        var form = document.querySelector('.akmal-pickup-form');
+        var form = document.querySelector('.portal-pickup-form');
         var nameField = document.getElementById('pickup-name');
         var nameError = document.getElementById('pickup-name-error');
-        var summary = document.querySelector('.akmal-summary-details');
+        var summary = document.querySelector('.portal-summary-details');
         if (form && nameField && nameError) {
             form.addEventListener('submit', function (event) {
                 if (nameField.value.trim() === '') {
