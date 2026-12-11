@@ -53,51 +53,90 @@ if (is_post()) {
 page_start('Locations & Contact', '');
 ?>
 <style>
-  .contact-page {
-    padding-bottom: 2.5rem;
+ .contact-page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3.5rem;
+    box-sizing: border-box;
+  }
+  .contact-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #dfd3c3;
   }
   .contact-breadcrumb {
     font-size: 0.85rem;
-    color: #5c493c;
-    margin-bottom: 0.75rem;
+    color: #6b5647;
+    margin-bottom: 0.6rem;
   }
   .contact-breadcrumb a {
+    color: #4f2b1d;
     text-decoration: none;
+    font-weight: 500;
   }
   .contact-breadcrumb a:hover {
     text-decoration: underline;
   }
+  .contact-title {
+    margin: 0 0 0.45rem;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2b211b;
+    letter-spacing: -0.01em;
+  }
   .contact-lead {
-    margin: 0 0 2rem;
-    color: #4a392e;
-    max-width: 52rem;
+    margin: 0;
+    font-size: 1rem;
+    color: #554236;
+    max-width: 44rem;
+    line-height: 1.55;
   }
   .contact-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
     align-items: start;
   }
-  .contact-col h2 {
-    margin: 0 0 1.25rem;
+  .contact-card {
+    background: #fffdf9;
+    border: 1px solid #dfd3c3;
+    border-radius: 10px;
+    padding: 1.75rem;
+    box-shadow: 0 6px 20px rgba(43, 33, 27, 0.04);
+  }
+  .contact-card-head {
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #efe7da;
+  }
+  .contact-card-head h2 {
+    margin: 0 0 0.25rem;
+    font-family: Georgia, serif;
     font-size: 1.35rem;
     color: #2b211b;
   }
+  .contact-card-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #6b5647;
+  }
   .notice {
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1rem;
     margin-bottom: 1.25rem;
-    border: 1px solid #806653;
-    font-size: 0.92rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
   .notice-success {
-    background: #eef5f0;
-    border-color: #3d7353;
+    background: #edf6f0;
+    border: 1px solid #5c9674;
     color: #1c472e;
   }
   .notice-error {
     background: #fdf2f1;
-    border-color: #921e19;
-    color: #921e19;
+    border: 1px solid #c4544e;
+    color: #8f1d18;
   }
   .notice-error ul {
     margin: 0;
@@ -105,14 +144,14 @@ page_start('Locations & Contact', '');
   }
   .contact-form {
     display: grid;
-    gap: 1.1rem;
+    gap: 1.15rem;
   }
   .contact-field {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
   .contact-field label {
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: #2b211b;
   }
@@ -122,144 +161,207 @@ page_start('Locations & Contact', '');
     box-sizing: border-box;
     width: 100%;
     font: inherit;
-    font-size: 0.95rem;
-    padding: 0.6rem 0.75rem;
+    font-size: 0.94rem;
+    padding: 0.7rem 0.85rem;
     color: #2b211b;
-    background: #fffdf9;
-    border: 1px solid #806653;
-    border-radius: 2px;
+    background: #ffffff;
+    border: 1px solid #cbb9a5;
+    border-radius: 6px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .contact-field input::placeholder,
+  .contact-field textarea::placeholder {
+    color: #9b8879;
+  }
+  .contact-field input:focus,
+  .contact-field select:focus,
+  .contact-field textarea:focus {
+    outline: none;
+    border-color: #4f2b1d;
+    box-shadow: 0 0 0 3px rgba(79, 43, 29, 0.12);
   }
   .contact-field textarea {
-    min-height: 7.5rem;
+    min-height: 7.25rem;
     resize: vertical;
   }
   .contact-hint {
     font-size: 0.8rem;
-    color: #5c493c;
+    color: #6b5647;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.25rem;
   }
   .btn-espresso {
     background: #4f2b1d;
     color: #ffffff;
     border: 1px solid #4f2b1d;
-    padding: 0.7rem 1.75rem;
-    font-size: 0.9rem;
+    padding: 0.75rem 1.6rem;
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
-    width: fit-content;
-    border-radius: 2px;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, transform 0.12s ease;
   }
   .btn-espresso:hover {
-    background: #3a1f14;
+    background: #381d12;
+  }
+  .btn-espresso:active {
+    transform: translateY(1px);
   }
   .contact-note {
-    margin: 0.25rem 0 0;
+    margin: 0;
     font-size: 0.82rem;
-    color: #5c493c;
+    color: #6b5647;
+    line-height: 1.45;
   }
-  .cafe-card {
-    margin-bottom: 1.25rem;
+  .contact-footer-notes {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 0.25rem;
   }
-  .cafe-card h3 {
+  .cafe-locations {
+    display: grid;
+    gap: 0.9rem;
+    margin-bottom: 1.35rem;
+  }
+  .cafe-item {
+    background: #f8f3ea;
+    border: 1px solid #e7dccb;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .cafe-item h3 {
     margin: 0 0 0.25rem;
     font-family: Georgia, serif;
     font-size: 1rem;
     color: #2b211b;
   }
-  .cafe-card p {
+  .cafe-item p {
     margin: 0;
-    font-size: 0.92rem;
-    color: #4a392e;
+    font-size: 0.9rem;
+    color: #554236;
+    line-height: 1.45;
   }
   .hours-box {
-    margin: 1.5rem 0 1.25rem;
+    margin-bottom: 1.25rem;
   }
   .hours-box h3 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.6rem;
     font-family: Georgia, serif;
     font-size: 1rem;
     color: #2b211b;
   }
-  .hours-box table {
-    background: #fffdf9;
-    border: 1px solid #b39f8c;
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #dfd3c3;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.88rem;
   }
-  .hours-box tr:nth-child(odd) td {
-    background: #f2ece1;
+  .hours-table td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid #efe7da;
+    color: #3d2e24;
   }
-  .hours-box td:last-child {
+  .hours-table tr:last-child td {
+    border-bottom: none;
+  }
+  .hours-table tr:nth-child(odd) td {
+    background: #faf6ef;
+  }
+  .hours-table td:last-child {
     text-align: right;
+    font-weight: 600;
+    color: #4f2b1d;
   }
   .direct-info {
     display: grid;
-    gap: 0.5rem;
-    margin: 1rem 0;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1rem;
+    background: #f8f3ea;
+    border-radius: 8px;
     font-size: 0.9rem;
   }
-  .direct-info div {
+  .direct-row {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 4.5rem 1fr;
     gap: 0.5rem;
+    align-items: center;
   }
-  .direct-info strong {
+  .direct-row strong {
     color: #2b211b;
   }
-  .map-placeholder {
-    background: #eae2d3;
-    border: 1px solid #b39f8c;
-    padding: 1.5rem;
-    min-height: 10.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin: 1rem 0;
-    border-radius: 2px;
+  .direct-row span {
+    color: #554236;
   }
-  .map-placeholder h3 {
-    margin: 0 0 0.35rem;
-    font-family: Georgia, serif;
-    font-size: 1.05rem;
-    color: #2b211b;
+  .map-embed-wrap {
+    border: 1px solid #d5c5b0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #efe7da;
+    margin-bottom: 1rem;
   }
-  .map-placeholder p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: #5c493c;
+  .map-embed-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: 0;
   }
   .btn-outline-coffee {
-    display: inline-block;
-    background: #fffdf9;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #ffffff;
     color: #4f2b1d;
     border: 1px solid #806653;
-    padding: 0.6rem 1.4rem;
+    padding: 0.65rem 1.25rem;
     font-size: 0.88rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 2px;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
   .btn-outline-coffee:hover {
-    background: #efe7d8;
+    background: #4f2b1d;
+    color: #ffffff;
+    border-color: #4f2b1d;
   }
-  @media (max-width: 820px) {
+@media (max-width: 860px) {
+    .contact-page {
+      padding: 1rem 1rem 2.5rem;
+    }
     .contact-grid {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 1.5rem;
     }
-    .hours-box td:last-child {
-      text-align: left;
+    .contact-card {
+      padding: 1.35rem;
     }
   }
 </style>
 
 <div class="contact-page">
-  <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-    <a href="index.php">Home</a> / Locations &amp; Contact
-  </nav>
-
-  <p class="contact-lead">Come for the coffee. Stay a while — visit a café or send us a message, we’d love to hear from you.</p>
+  <header class="contact-header">
+    <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.php">Home</a> / Locations &amp; Contact
+    </nav>
+    <h1 class="contact-title">Locations &amp; Contact</h1>
+    <p class="contact-lead">Come for the coffee. Stay a while — visit a café or send us a message, we’d love to hear from you.</p>
+  </header>
 
   <div class="contact-grid">
-    <section class="contact-col" aria-labelledby="send-message-heading">
-      <h2 id="send-message-heading">Send us a message</h2>
+    <section class="contact-card" aria-labelledby="send-message-heading">
+      <div class="contact-card-head">
+        <h2 id="send-message-heading">Send us a message</h2>
+        <p class="contact-card-sub">Questions about beans, orders, or table bookings? Drop a note below.</p>
+      </div>
 
       <?php if ($successMessage !== ''): ?>
         <div class="notice notice-success" role="status">
@@ -316,7 +418,7 @@ page_start('Locations & Contact', '');
               </option>
             <?php endforeach; ?>
           </select>
-          <span class="contact-hint">Orders &middot; Wholesale &middot; Café enquiry &middot; Other</span>
+          <span class="contact-hint">Topics: Orders &middot; Wholesale &middot; Café enquiry &middot; Other</span>
         </div>
 
         <div class="contact-field">
@@ -330,29 +432,38 @@ page_start('Locations & Contact', '');
           ><?= h($message) ?></textarea>
         </div>
 
-        <button type="submit" class="btn-espresso">Submit message</button>
+        <div class="contact-actions">
+          <button type="submit" class="btn-espresso">Submit message</button>
+        </div>
 
-        <p class="contact-note">We usually reply within 1–2 business days.</p>
-        <p class="contact-note">* Required fields</p>
+        <div class="contact-footer-notes">
+          <p class="contact-note">We usually reply within 1–2 business days.</p>
+          <p class="contact-note">* Required fields</p>
+        </div>
       </form>
     </section>
 
-    <aside class="contact-col" aria-labelledby="local-cafe-heading">
-      <h2 id="local-cafe-heading">Find your local café</h2>
-
-      <div class="cafe-card">
-        <h3>Central café</h3>
-        <p>12 Brew Lane, Central District<br>50000 Kuala Lumpur</p>
+    <aside class="contact-card" aria-labelledby="local-cafe-heading">
+      <div class="contact-card-head">
+        <h2 id="local-cafe-heading">Find your local café</h2>
+        <p class="contact-card-sub">Visit our spots for pour-overs, espresso, and fresh roasts.</p>
       </div>
 
-      <div class="cafe-card">
-        <h3>Roastery &amp; coffee bar</h3>
-        <p>28 Roastery Road<br>46200 Petaling Jaya, Selangor</p>
+      <div class="cafe-locations">
+        <div class="cafe-item">
+          <h3>Central café</h3>
+          <p>12 Brew Lane, Central District<br>50000 Kuala Lumpur</p>
+        </div>
+
+        <div class="cafe-item">
+          <h3>Roastery &amp; coffee bar</h3>
+          <p>28 Roastery Road<br>46200 Petaling Jaya, Selangor</p>
+        </div>
       </div>
 
       <div class="hours-box">
         <h3>Opening hours</h3>
-        <table>
+        <table class="hours-table">
           <tbody>
             <tr>
               <td>Monday – Friday</td>
@@ -367,21 +478,22 @@ page_start('Locations & Contact', '');
       </div>
 
       <div class="direct-info">
-        <div>
+        <div class="direct-row">
           <strong>Phone</strong>
           <span>+60 3 0000 0000</span>
         </div>
-        <div>
+        <div class="direct-row">
           <strong>Email</strong>
           <span>hello@coffee.example</span>
         </div>
       </div>
 
-      <p class="contact-note">Sample café addresses and contact details.</p>
-
-      <div class="map-placeholder">
-        <h3>Embedded map</h3>
-        <p>Central café &middot; Roastery &amp; coffee bar</p>
+      <div class="map-embed-wrap">
+        <iframe
+          title="Coffee / Co. Kuala Lumpur Map"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=101.6750%2C3.1250%2C101.7150%2C3.1650&amp;layer=mapnik"
+          loading="lazy"
+        ></iframe>
       </div>
 
       <a
@@ -390,9 +502,57 @@ page_start('Locations & Contact', '');
         rel="noopener noreferrer"
         class="btn-outline-coffee"
       >Get directions &#8599;</a>
+
+      <p class="contact-note" style="margin-top: 0.85rem;">Sample café addresses and contact details.</p>
     </aside>
   </div>
 </div>
 
-<?php
-page_end();
+<footer class="sf-footer">
+    <div class="sf-wrap">
+        <div class="sf-footer-grid">
+            <div>
+                <p class="sf-footer-brand">COFFEE / CO.</p>
+                <p class="sf-footer-copy">Good coffee. Everyday rituals.</p>
+            </div>
+
+            <div>
+                <h3 class="sf-footer-heading">Quick links</h3>
+                <ul class="sf-footer-list">
+                    <li><a href="deals.php">Shop all coffee</a></li>
+                    <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
+                    <li><a href="index.php">Brew guides</a></li>
+                    <li><a href="index.php">Our story</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="sf-footer-heading">Store hours</h3>
+                <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
+                <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
+                <p class="sf-footer-hours"><a href="contact.php">Locations &amp; contact</a></p>
+            </div>
+
+            <div>
+                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
+                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
+                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
+                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="sf-footer-bottom">
+            <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
+            <div class="sf-footer-socials">
+                <a href="index.php">Instagram</a>
+                <a href="index.php">Facebook</a>
+                <a href="index.php">YouTube</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/home.js" defer></script>
+<?php page_end(); ?>
