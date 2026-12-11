@@ -47,7 +47,9 @@ $cart = $_SESSION['cart'] ?? [];
 $receipt = $_SESSION['order_receipt'] ?? null;
 $error = '';
 $recipient = '';
-$address = '';
+$pickupPhone = '';
+$recipientError = '';
+$pickupNotes = '';
 $lines = [];
 $total = 0;
 $quote = '';
@@ -55,11 +57,17 @@ $quote = '';
 if (is_post()) {
     check_csrf();
     $recipient = trim(post('recipient'));
-    $address = trim(post('shipping_address'));
+    $pickupPhone = trim(post('pickup_phone'));
+    $pickupNotes = trim(post('pickup_notes'));
     if (!$cart) {
         $error = 'Your cart is empty.';
-    } elseif ($recipient === '' || strlen($recipient) > 100 || $address === '' || strlen($address) > 500) {
-        $error = 'Enter a recipient and shipping address within the form limits.';
+    } elseif ($recipient === '' || strlen($recipient) > 100) {
+        $recipientError = 'Enter the name for pickup.';
+        $error = 'Check the highlighted field and try again.';
+    } elseif (strlen($pickupPhone) > 30 || ($pickupPhone !== '' && !preg_match('/\A\+?[0-9().\s-]{7,30}\z/D', $pickupPhone))) {
+        $error = 'Enter a valid phone number or leave the field empty.';
+    } elseif (strlen($pickupNotes) > 450) {
+        $error = 'Keep your note within 450 characters.';
     } else {
         $connection = db();
         $connection->beginTransaction();
@@ -73,8 +81,12 @@ if (is_post()) {
             if ($total > 999999999999) {
                 throw new DomainException('Reduce the cart total before ordering.');
             }
-            $order = $connection->prepare('INSERT INTO orders (user_id, recipient, shipping_address, total) VALUES (?, ?, ?, ?)');
-            $order->execute([$_SESSION['user_id'], $recipient, $address, money($total)]);
+            $fulfillmentDetails = 'Coffee / Co. café pickup';
+            if ($pickupNotes !== '') {
+                $fulfillmentDetails .= ' — Note: ' . $pickupNotes;
+            }
+            $order = $connection->prepare('INSERT INTO orders (user_id, recipient, pickup_phone, shipping_address, total) VALUES (?, ?, ?, ?, ?)');
+            $order->execute([$_SESSION['user_id'], $recipient, $pickupPhone !== '' ? $pickupPhone : null, $fulfillmentDetails, money($total)]);
             $orderId = (int)$connection->lastInsertId();
             $item = $connection->prepare(
                 'INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity) VALUES (?, ?, ?, ?, ?)'
@@ -114,18 +126,16 @@ if ($cart) {
 
 page_start('Checkout', '../');
 ?>
-<p class="akmal-page-lede">Review your coffee and add a delivery address to place your order.</p>
 <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
 <?php if (isset($_GET['placed']) && $receipt !== null): ?>
     <section class="akmal-order-confirmation" role="status">
         <span class="akmal-confirmation-mark" aria-hidden="true">✓</span>
-        <div><p class="akmal-eyebrow">ORDER CONFIRMED</p><h2>Your coffee is on its way.</h2><p>Order #<?= h($receipt) ?> was placed successfully. Thanks for choosing Coffee / Co.</p></div>
-        <a class="akmal-button akmal-button-light" href="../deals.php">Keep shopping <span aria-hidden="true">→</span></a>
+        <div><p class="akmal-eyebrow">PICKUP CONFIRMED</p><h2>Your pickup order is confirmed.</h2><p>Order #<?= h($receipt) ?> is confirmed for café pickup. Pay at the counter when you collect it.</p></div>
+        <a class="akmal-button akmal-button-light" href="orders.php">View my orders <span aria-hidden="true">→</span></a>
     </section>
 <?php endif; ?>
 <?php if (!$cart && !isset($_GET['placed'])): ?>
     <section class="akmal-empty-cart">
-        <span class="akmal-empty-icon" aria-hidden="true">☕</span>
         <h2>Your cart is taking a coffee break.</h2>
         <p>Find something freshly roasted and we’ll save it here.</p>
         <a class="akmal-button" href="../deals.php">Browse the shop <span aria-hidden="true">→</span></a>
@@ -133,33 +143,83 @@ page_start('Checkout', '../');
 <?php endif; ?>
 <?php if (is_file(__DIR__ . '/cart.php')): ?><p class="akmal-back-link"><a href="cart.php">← Back to cart</a></p><?php endif; ?>
 <?php if ($lines): ?>
-    <div class="akmal-checkout-grid">
-        <section class="akmal-panel akmal-order-panel">
-            <div class="akmal-panel-heading"><div><p class="akmal-eyebrow">YOUR SELECTION</p><h2>Order summary</h2></div><span class="akmal-inventory-count"><?= count($lines) ?> <?= count($lines) === 1 ? 'item' : 'items' ?></span></div>
-            <div class="table-wrap akmal-order-table">
-                <table>
-                    <thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Subtotal</th></tr></thead>
-                    <tbody>
-                    <?php foreach ($lines as $line): ?>
-                        <tr><th scope="row"><?= h($line['name']) ?></th><td><?= h($line['quantity']) ?></td><td>RM <?= h(money($line['line_cents'])) ?></td></tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                    <tfoot><tr><th scope="row" colspan="2">Total</th><td>RM <?= h(money($total)) ?></td></tr></tfoot>
-                </table>
-            </div>
-            <p class="akmal-order-note"><span aria-hidden="true">✓</span> Your order total is confirmed before checkout.</p>
-        </section>
-        <section class="akmal-panel akmal-delivery-panel">
-            <div class="akmal-panel-heading"><div><p class="akmal-eyebrow">DELIVERY DETAILS</p><h2>Where should we send it?</h2></div></div>
-            <form method="post" action="checkout.php" class="akmal-delivery-form">
+    <ol class="akmal-checkout-steps" aria-label="Checkout progress">
+        <li class="is-complete"><span class="akmal-step-number" aria-hidden="true">✓</span><span class="akmal-step-label">Review order</span></li>
+        <li class="is-current" aria-current="step"><span class="akmal-step-number" aria-hidden="true">2</span><span class="akmal-step-label">Pickup details</span></li>
+        <li><span class="akmal-step-number" aria-hidden="true">3</span><span class="akmal-step-label">Confirmation</span></li>
+    </ol>
+    <div class="akmal-checkout-grid akmal-cafe-checkout">
+        <section class="akmal-panel akmal-pickup-panel">
+            <h2>Pickup details</h2>
+            <div class="akmal-pickup-location"><span class="akmal-pickup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><strong>Collect at Coffee / Co.</strong><p>We’ll have your order ready at the café counter.</p></div></div>
+            <form method="post" action="checkout.php" class="akmal-delivery-form akmal-pickup-form" novalidate>
                 <?= csrf_field() ?>
                 <input type="hidden" name="quote" value="<?= h($quote) ?>">
-                <label>Recipient name <input name="recipient" autocomplete="shipping name" maxlength="100" value="<?= h($recipient) ?>" placeholder="Name for delivery" required></label>
-                <label>Shipping address <textarea name="shipping_address" autocomplete="shipping street-address" maxlength="500" placeholder="House number, street, area" required><?= h($address) ?></textarea></label>
-                <button class="akmal-button">Place order <span aria-hidden="true">→</span></button>
-                <p class="akmal-secure-note"><span aria-hidden="true">▣</span> Your delivery details are used to fulfil this order.</p>
+                <div class="akmal-checkout-field">
+                    <label for="pickup-name">Name for pickup <span class="akmal-required-marker" aria-hidden="true">*</span></label>
+                    <input id="pickup-name" name="recipient" autocomplete="name" maxlength="100" value="<?= h($recipient) ?>" placeholder="Name to call at the counter" required aria-describedby="pickup-name-error"<?= $recipientError !== '' ? ' aria-invalid="true"' : '' ?>>
+                    <span class="akmal-field-error" id="pickup-name-error" role="alert"<?= $recipientError === '' ? ' hidden' : '' ?>><?= h($recipientError) ?></span>
+                </div>
+                <div class="akmal-checkout-field">
+                    <label for="pickup-phone">Phone number <span class="akmal-optional-label">OPTIONAL</span></label>
+                    <input id="pickup-phone" name="pickup_phone" type="tel" autocomplete="tel" maxlength="30" value="<?= h($pickupPhone) ?>" placeholder="So we can text you when it’s ready">
+                </div>
+                <div class="akmal-checkout-field">
+                    <label for="pickup-notes">Notes for the barista <span class="akmal-optional-label">OPTIONAL</span></label>
+                    <textarea id="pickup-notes" name="pickup_notes" rows="3" maxlength="450" placeholder="Anything we should know about your order?"><?= h($pickupNotes) ?></textarea>
+                </div>
+                <button class="akmal-button"><span>Confirm pickup order <span aria-hidden="true">→</span></span></button>
             </form>
         </section>
+        <section class="akmal-panel akmal-order-panel" aria-label="Order summary">
+            <details class="akmal-summary-details" open>
+                <summary><span class="akmal-summary-title">Order summary</span><span class="akmal-summary-mobile-total">RM <?= h(money($total)) ?></span></summary>
+                <div class="akmal-summary-content">
+                    <p class="akmal-summary-item-count"><?= count($lines) ?> <?= count($lines) === 1 ? 'item' : 'items' ?></p>
+                    <ul class="akmal-summary-items">
+                        <?php foreach ($lines as $line): ?>
+                            <li><div><strong><?= h($line['name']) ?></strong><span>Qty <?= h($line['quantity']) ?></span></div><span class="akmal-summary-price">RM <?= h(money($line['line_cents'])) ?></span></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <dl class="akmal-summary-totals">
+                        <div><dt>Subtotal</dt><dd>RM <?= h(money($total)) ?></dd></div>
+                        <div class="akmal-summary-grand-total"><dt>Total</dt><dd>RM <?= h(money($total)) ?></dd></div>
+                    </dl>
+                    <div class="akmal-cafe-total-note"><span aria-hidden="true">✓</span><p><strong>Pay at pickup</strong><br>Your total is confirmed now. Pay at the café counter when you collect your order.</p></div>
+                </div>
+            </details>
+        </section>
     </div>
+    <script>
+    (function () {
+        var form = document.querySelector('.akmal-pickup-form');
+        var nameField = document.getElementById('pickup-name');
+        var nameError = document.getElementById('pickup-name-error');
+        var summary = document.querySelector('.akmal-summary-details');
+        if (form && nameField && nameError) {
+            form.addEventListener('submit', function (event) {
+                if (nameField.value.trim() === '') {
+                    event.preventDefault();
+                    nameField.setAttribute('aria-invalid', 'true');
+                    nameError.textContent = 'Enter the name for pickup.';
+                    nameError.hidden = false;
+                    nameField.focus();
+                }
+            });
+            nameField.addEventListener('input', function () {
+                if (nameField.value.trim() !== '') {
+                    nameField.removeAttribute('aria-invalid');
+                    nameError.hidden = true;
+                }
+            });
+        }
+        if (summary) {
+            var mobile = window.matchMedia('(max-width: 900px)');
+            var syncSummary = function () { summary.open = !mobile.matches; };
+            syncSummary();
+            mobile.addEventListener('change', syncSummary);
+        }
+    }());
+    </script>
 <?php endif; ?>
-<?php page_end(); ?>
+<?php page_end(true); ?>
