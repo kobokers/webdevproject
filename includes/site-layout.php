@@ -18,10 +18,10 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     $isAdminPage = preg_match('~(?:^|/)admin(?:/|$)~', $scriptPath) === 1;
     $isAdminContext = $isAdminPage || ($_SESSION['role'] ?? '') === 'admin';
     $pageClass = match ($currentScript) {
-        'login.php' => 'akmal-account-page',
-        'products.php' => 'akmal-admin-page',
-        'checkout.php' => 'akmal-checkout-page',
-        'orders.php' => 'akmal-orders-page',
+        'login.php' => 'portal-account-page',
+        'products.php' => 'portal-admin-page',
+        'checkout.php' => 'portal-checkout-page',
+        'orders.php' => 'portal-orders-page',
         default => '',
     };
     $cartHref = is_file(__DIR__ . '/../shop/cart.php')
@@ -37,9 +37,9 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= h($root) ?>assets/css/onyx.css">
+    <link rel="stylesheet" href="<?= h($root) ?>assets/css/base.css">
     <link rel="stylesheet" href="<?= h($root) ?>assets/css/storefront.css">
-    <?php if ($pageClass !== ''): ?><link rel="stylesheet" href="<?= h($root) ?>assets/css/akmal-portal.css"><?php endif; ?>
+    <?php if ($pageClass !== ''): ?><link rel="stylesheet" href="<?= h($root) ?>assets/css/portal.css"><?php endif; ?>
 </head>
 <body<?= $pageClass !== '' ? ' class="' . h($pageClass) . '"' : '' ?>>
 <header class="sf-header">
