@@ -505,3 +505,27 @@ body.akmal-account-page main > h1:first-child {
     .akmal-auth-tabs a { min-height: 54px; }
     .akmal-auth-content { padding: 24px 20px; }
 }
+
+/* Give the account hero and form more room to read as one balanced composition. */
+body.akmal-account-page main { padding-top: 32px; }
+body.akmal-account-page main > h1:first-child { margin-bottom: 18px; }
+.akmal-account-intro {
+    min-height: 280px;
+    align-items: center;
+    padding-inline: clamp(32px, 6vw, 72px);
+}
+.akmal-account-intro-copy { max-width: 540px; }
+.akmal-account-intro h2 { max-width: 520px; }
+.akmal-auth-card { width: min(100%, 640px); margin-top: -30px; }
+
+@media (max-width: 560px) {
+    body.akmal-account-page main { padding-top: 26px; }
+    body.akmal-account-page main > h1:first-child { margin-bottom: 14px; }
+    .akmal-account-intro {
+        min-height: 230px;
+        align-items: flex-end;
+        padding: 24px 20px 42px;
+    }
+    .akmal-account-intro h2 { max-width: 330px; }
+    .akmal-auth-card { margin-top: -26px; }
+}
