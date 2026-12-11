@@ -339,7 +339,7 @@ page_start('Frequently Asked Questions');
             through the available support channel.
         </p>
 
-        <a href="login.php">Visit Customer Account</a>
+        <a href="contact.php">Contact the Coffee / Co. team</a>
     </section>
 
 </div>

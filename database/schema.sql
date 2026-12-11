@@ -72,3 +72,24 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     PRIMARY KEY (id),
     KEY contact_messages_created (created_at)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS user_remember_tokens (
+    selector CHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expires_at DATETIME NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (selector),
+    KEY remember_tokens_user (user_id),
+    CONSTRAINT remember_tokens_user_fk FOREIGN KEY (user_id) REFERENCES users (id)
+        ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS login_rate_limits (
+    bucket_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    window_started_at DATETIME NOT NULL,
+    blocked_until DATETIME NULL,
+    PRIMARY KEY (bucket_hash),
+    KEY login_rate_limits_blocked (blocked_until)
+) ENGINE=InnoDB;

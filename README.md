@@ -45,7 +45,7 @@ Stop the development server with Ctrl+C. The sample database user and password a
 5. Sign out and back in as the admin, then open [Admin Products](http://localhost/webdevproject/admin/products.php). Add, edit and archive a sample product. Restore availability by editing the archived product.
 6. Once the team cart is connected, sign in as a customer, add an active item to the cart and visit [Checkout](http://localhost/webdevproject/shop/checkout.php). Enter delivery details and place the order. Confirm the matching records in `orders` and `order_items` and the reduced quantity in `products.stock`.
 
-PDO defaults to `127.0.0.1`, database `coffee_shop`, and the standard local XAMPP root account with an empty password. If the local setup differs, set `COFFEE_DB_HOST`, `COFFEE_DB_NAME`, `COFFEE_DB_USER` and `COFFEE_DB_PASSWORD` in the PHP process environment as needed. Set PHP's `display_errors` to `Off` and `log_errors` to `On` for a shared environment.
+PDO defaults to `127.0.0.1`, database `coffee_shop`, and the standard local XAMPP root account with an empty password. If the local setup differs, set `COFFEE_DB_HOST`, `COFFEE_DB_NAME`, `COFFEE_DB_USER` and `COFFEE_DB_PASSWORD` in the PHP process environment as needed. For production, also set `APP_ENV=production`, use a non-root database account with a non-empty password, set `COFFEE_FORCE_SECURE_COOKIES=1` when TLS terminates at a trusted reverse proxy, and keep PHP `display_errors` off with `log_errors` on. Re-import `database/schema.sql` after updates to add new tables to an existing database; it uses `CREATE TABLE IF NOT EXISTS` and preserves existing data.
 
 ## Team integration
 

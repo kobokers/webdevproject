@@ -15,6 +15,7 @@ if (is_post()) {
     check_csrf();
     $action = post('action');
     if ($action === 'logout') {
+        remember_revoke_current();
         $_SESSION = [];
         $cookie = session_get_cookie_params();
         setcookie(session_name(), '', [
@@ -62,17 +63,52 @@ if (is_post()) {
             }
         }
     } else {
-        $query = db()->prepare('SELECT id, password_hash, role FROM users WHERE email = ?');
-        $query->execute([$email]);
-        $user = $query->fetch();
-        if ($user && password_verify($password, $user['password_hash'])) {
-            session_regenerate_id(true);
-            unset($_SESSION['csrf'], $_SESSION['order_receipt']);
-            $_SESSION['user_id'] = (int)$user['id'];
-            $_SESSION['role'] = $user['role'];
-            redirect($checkout ? 'shop/checkout.php' : ($user['role'] === 'admin' ? 'admin/products.php' : 'login.php'));
+        $connection = db();
+        $bucket = hash('sha256', $email . "\0" . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+        $limitQuery = $connection->prepare('SELECT attempts, blocked_until FROM login_rate_limits WHERE bucket_hash = ?');
+        $limitQuery->execute([$bucket]);
+        $limit = $limitQuery->fetch();
+        $isBlocked = $limit && $limit['blocked_until'] !== null && strtotime($limit['blocked_until'] . ' UTC') > time();
+        if ($isBlocked) {
+            $error = 'Too many sign-in attempts. Wait 15 minutes, then try again.';
+        } else {
+            $query = $connection->prepare('SELECT id, password_hash, role FROM users WHERE email = ?');
+            $query->execute([$email]);
+            $user = $query->fetch();
+            if ($user && password_verify($password, $user['password_hash'])) {
+                $connection->prepare('DELETE FROM login_rate_limits WHERE bucket_hash = ?')->execute([$bucket]);
+                session_regenerate_id(true);
+                unset($_SESSION['csrf'], $_SESSION['order_receipt']);
+                $_SESSION['user_id'] = (int)$user['id'];
+                $_SESSION['role'] = $user['role'];
+                if (post('remember') === '1') {
+                    remember_issue((int)$user['id']);
+                } else {
+                    remember_revoke_current();
+                }
+                redirect($checkout ? 'shop/checkout.php' : ($user['role'] === 'admin' ? 'admin/products.php' : 'login.php'));
+            }
+
+            $connection->beginTransaction();
+            try {
+                $connection->prepare('INSERT IGNORE INTO login_rate_limits (bucket_hash, attempts, window_started_at) VALUES (?, 0, UTC_TIMESTAMP())')->execute([$bucket]);
+                $lock = $connection->prepare('SELECT attempts, window_started_at FROM login_rate_limits WHERE bucket_hash = ? FOR UPDATE');
+                $lock->execute([$bucket]);
+                $row = $lock->fetch();
+                $expired = strtotime($row['window_started_at'] . ' UTC') < time() - 900;
+                $attempts = $expired ? 1 : (int)$row['attempts'] + 1;
+                $blockedUntil = $attempts >= 5 ? gmdate('Y-m-d H:i:s', time() + 900) : null;
+                $update = $connection->prepare('UPDATE login_rate_limits SET attempts = ?, window_started_at = ?, blocked_until = ? WHERE bucket_hash = ?');
+                $update->execute([$attempts, $expired ? gmdate('Y-m-d H:i:s') : $row['window_started_at'], $blockedUntil, $bucket]);
+                $connection->commit();
+            } catch (Throwable $exception) {
+                if ($connection->inTransaction()) {
+                    $connection->rollBack();
+                }
+                throw $exception;
+            }
+            $error = 'Email or password is incorrect.';
         }
-        $error = 'Email or password is incorrect.';
     }
 }
 
@@ -128,7 +164,7 @@ page_start('Your coffee account', '', false);
                     <?php else: ?>
                         <div class="akmal-account-options">
                             <label class="akmal-check-row" for="remember-me"><input id="remember-me" type="checkbox" name="remember" value="1"> <span>Remember me</span></label>
-                            <a href="contact.php">Forgot password?</a>
+                            <a href="contact.php">Need help signing in? Contact us</a>
                         </div>
                     <?php endif; ?>
                     <button class="sf-btn sf-btn-dark akmal-auth-submit" type="submit"><?= $register ? 'Create account' : 'Sign in' ?> <span aria-hidden="true">→</span></button>
