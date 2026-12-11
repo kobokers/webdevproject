@@ -76,38 +76,51 @@ if (is_post()) {
 page_start('Your coffee account');
 ?>
 <div class="akmal-account-intro">
-    <p class="akmal-account-kicker"><span class="akmal-bean" aria-hidden="true"></span> GOOD COFFEE, MADE PERSONAL</p>
-    <p class="akmal-page-lede">Save your favourites, track your orders, and make every cup count.</p>
+    <p class="akmal-account-kicker"><span class="akmal-bean" aria-hidden="true"></span> COFFEE, YOUR WAY</p>
+    <p class="akmal-page-lede">Save your favourites, track your orders, and find your next favourite roast.</p>
 </div>
-<section class="akmal-auth-card" aria-label="Account access">
-    <nav class="akmal-auth-tabs" aria-label="Choose account action">
-        <a href="login.php?mode=login<?= h($next) ?>"<?= !$register ? ' class="is-current" aria-current="page"' : '' ?>>Login</a>
-        <a href="login.php?mode=register<?= h($next) ?>"<?= $register ? ' class="is-current" aria-current="page"' : '' ?>>Register</a>
-    </nav>
-    <div class="akmal-auth-content">
-        <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
-        <?php if (isset($_GET['registered'])): ?><p class="akmal-alert akmal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <h2>You’re signed in</h2>
-            <p class="akmal-signed-in">You’re signed in. Your next coffee order is just a click away.</p>
-            <a class="akmal-button" href="shop/checkout.php">Continue to checkout <span aria-hidden="true">→</span></a>
-        <?php else: ?>
-            <h2><?= $register ? 'Create your account' : 'Welcome back' ?></h2>
-            <form method="post" class="akmal-auth-form">
-                <?= csrf_field() ?>
-                <?php if ($register): ?>
-                    <label>Full name <input name="name" autocomplete="name" maxlength="100" placeholder="Your full name" value="<?= h($name) ?>" required></label>
+<section class="akmal-account-layout" aria-label="Coffee / Co. account">
+    <aside class="akmal-account-story">
+        <div class="akmal-story-content">
+            <p class="akmal-story-eyebrow">BETTER BEANS. BETTER MORNINGS.</p>
+            <h2>Make room for a better morning.</h2>
+            <p>Find the roasts you love, keep your orders close, and make every cup feel like yours.</p>
+            <div class="akmal-story-signoff"><span aria-hidden="true">✳</span> Thoughtfully sourced. Freshly roasted.</div>
+        </div>
+    </aside>
+    <div class="akmal-account-form-side">
+        <section class="akmal-auth-card" aria-label="Account access">
+            <nav class="akmal-auth-tabs" aria-label="Choose account action">
+                <a href="login.php?mode=login<?= h($next) ?>"<?= !$register ? ' class="is-current" aria-current="page"' : '' ?>>Login</a>
+                <a href="login.php?mode=register<?= h($next) ?>"<?= $register ? ' class="is-current" aria-current="page"' : '' ?>>Register</a>
+            </nav>
+            <div class="akmal-auth-content">
+                <?php if ($error !== ''): ?><p class="akmal-alert" role="alert"><?= h($error) ?></p><?php endif; ?>
+                <?php if (isset($_GET['registered'])): ?><p class="akmal-alert akmal-alert-success" role="status">Your account is ready. Sign in to continue.</p><?php endif; ?>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                    <h2>You’re signed in</h2>
+                    <p class="akmal-signed-in">Your next coffee order is just a click away.</p>
+                    <a class="akmal-button" href="shop/checkout.php">Continue to checkout <span aria-hidden="true">→</span></a>
+                <?php else: ?>
+                    <h2><?= $register ? 'Create your account' : 'Welcome back' ?></h2>
+                    <form method="post" class="akmal-auth-form">
+                        <?= csrf_field() ?>
+                        <?php if ($register): ?>
+                            <label>Full name <input name="name" autocomplete="name" maxlength="100" placeholder="Your full name" value="<?= h($name) ?>" required></label>
+                        <?php endif; ?>
+                        <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" value="<?= h($email) ?>" required></label>
+                        <label>Password <input type="password" name="password" maxlength="72" placeholder="<?= $register ? 'Create a password' : 'Enter your password' ?>"
+                            autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required></label>
+                        <?php if ($register): ?>
+                            <label>Confirm password <input type="password" name="confirm_password" maxlength="72" placeholder="Re-enter your password" autocomplete="new-password" required></label>
+                            <p class="akmal-password-hint">Use at least 8 characters for your password.</p>
+                        <?php endif; ?>
+                        <button class="akmal-button"><?= $register ? 'Create account' : 'Sign in' ?><span aria-hidden="true">→</span></button>
+                    </form>
                 <?php endif; ?>
-                <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" value="<?= h($email) ?>" required></label>
-                <label>Password <input type="password" name="password" maxlength="72" placeholder="<?= $register ? 'Create a password' : 'Enter your password' ?>"
-                    autocomplete="<?= $register ? 'new-password' : 'current-password' ?>" required></label>
-                <?php if ($register): ?>
-                    <label>Confirm password <input type="password" name="confirm_password" maxlength="72" placeholder="Re-enter your password" autocomplete="new-password" required></label>
-                    <p class="akmal-password-hint">Use at least 8 characters for your password.</p>
-                <?php endif; ?>
-                <button class="akmal-button"><?= $register ? 'Register' : 'Login' ?></button>
-            </form>
-        <?php endif; ?>
+            </div>
+        </section>
+        <p class="akmal-account-reassurance"><span aria-hidden="true">✓</span> Your details stay private and secure.</p>
     </div>
 </section>
 <?php page_end(true); ?>
