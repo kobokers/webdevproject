@@ -34,6 +34,9 @@ function deals_choices(string $key, array $allowed): array
     return array_values(array_intersect($allowed, array_filter($raw, 'is_string')));
 }
 
+$searchQuery = $_GET['q'] ?? '';
+$searchQuery = is_string($searchQuery) ? trim(mb_substr($searchQuery, 0, 100)) : '';
+
 // ---- Add to cart (PRG pattern) ----
 if (is_post() && post('action') === 'add_to_cart') {
     check_csrf();
@@ -66,20 +69,25 @@ if ($maxPrice === false || $maxPrice < 0 || $maxPrice > DEALS_PRICE_CEILING) {
 
 $current = 'COALESCE(sale_price, price)';
 $sortOrders = [
-    'best_selling' => 'id ASC',
+    'name_asc' => 'name ASC, id ASC',
     'price_asc' => "$current ASC, id ASC",
     'price_desc' => "$current DESC, id ASC",
-    'newest' => 'id DESC',
+    'newest' => 'created_at DESC, id DESC',
 ];
 $sort = $_GET['sort'] ?? '';
 if (!is_string($sort) || !isset($sortOrders[$sort])) {
-    $sort = 'best_selling';
+    $sort = 'name_asc';
 }
 
 $where = ['is_active = TRUE', "$current <= ?"];
 $params = [$maxPrice];
 if ($dealsOnly) {
     $where[] = 'sale_price IS NOT NULL';
+}
+
+if ($searchQuery !== '') {
+    $where[] = "LOWER(CONCAT_WS(' ', category, name, description)) LIKE ?";
+    $params[] = '%' . mb_strtolower($searchQuery) . '%';
 }
 
 $text = "LOWER(CONCAT_WS(' ', category, name, description))";
@@ -122,10 +130,13 @@ $listQuery = db()->prepare(
 $listQuery->execute($params);
 $products = $listQuery->fetchAll();
 
-$maxProductId = (int)db()->query('SELECT COALESCE(MAX(id), 0) FROM products WHERE is_active = TRUE')->fetchColumn();
-$bestSellingIds = array_map(
+$featuredIds = array_map(
     'intval',
-    db()->query('SELECT id FROM products WHERE is_active = TRUE ORDER BY id ASC LIMIT 3')->fetchAll(PDO::FETCH_COLUMN)
+    db()->query('SELECT id FROM products WHERE is_active = TRUE AND is_featured = TRUE ORDER BY id ASC')->fetchAll(PDO::FETCH_COLUMN)
+);
+$newestIds = array_map(
+    'intval',
+    db()->query('SELECT id FROM products WHERE is_active = TRUE ORDER BY created_at DESC, id DESC LIMIT 3')->fetchAll(PDO::FETCH_COLUMN)
 );
 
 $pageTitle = $dealsOnly ? 'Deals' : 'All Coffee & Gear';
@@ -158,10 +169,11 @@ page_start($pageTitle);
                     <input type="hidden" name="roast[]" value="<?= h($roast) ?>">
                 <?php endforeach; ?>
                 <input type="hidden" name="max_price" value="<?= (int)$maxPrice ?>">
+                <input type="hidden" name="q" value="<?= h($searchQuery) ?>">
 
                 <label for="sortSelect" class="shop-sort-label">Sort by</label>
                 <select id="sortSelect" name="sort" class="shop-sort-select" onchange="this.form.submit()">
-                    <option value="best_selling"<?= $sort === 'best_selling' ? ' selected' : '' ?>>Best selling</option>
+                    <option value="name_asc"<?= $sort === 'name_asc' ? ' selected' : '' ?>>Name: A to Z</option>
                     <option value="price_asc"<?= $sort === 'price_asc' ? ' selected' : '' ?>>Price: Low to high</option>
                     <option value="price_desc"<?= $sort === 'price_desc' ? ' selected' : '' ?>>Price: High to low</option>
                     <option value="newest"<?= $sort === 'newest' ? ' selected' : '' ?>>Newest</option>
@@ -173,8 +185,8 @@ page_start($pageTitle);
                 <a href="<?= h(deals_url(['sort' => $sort === 'price_asc' ? 'price_desc' : 'price_asc', 'page' => null])) ?>"
                    class="<?= in_array($sort, ['price_asc', 'price_desc'], true) ? 'is-active' : '' ?>">Price &uarr;&darr;</a>
                 &middot;
-                <a href="<?= h(deals_url(['sort' => 'best_selling', 'page' => null])) ?>"
-                   class="<?= $sort === 'best_selling' ? 'is-active' : '' ?>">Best selling</a>
+                <a href="<?= h(deals_url(['sort' => 'name_asc', 'page' => null])) ?>"
+                   class="<?= $sort === 'name_asc' ? 'is-active' : '' ?>">Name: A to Z</a>
                 &middot;
                 <a href="<?= h(deals_url(['sort' => 'newest', 'page' => null])) ?>"
                    class="<?= $sort === 'newest' ? 'is-active' : '' ?>">Newest</a>
@@ -191,6 +203,11 @@ page_start($pageTitle);
 
             <form method="get" action="deals.php">
                 <input type="hidden" name="sort" value="<?= h($sort) ?>">
+
+                <div class="shop-group">
+                    <label for="productSearch" class="shop-group-title">Search products</label>
+                    <input id="productSearch" type="search" name="q" maxlength="100" value="<?= h($searchQuery) ?>" placeholder="Coffee, roast, or gear">
+                </div>
 
                 <div class="shop-group">
                     <p class="shop-group-title">Category</p>
@@ -251,8 +268,8 @@ page_start($pageTitle);
                         $onSale = $product['sale_price'] !== null;
                         $percentOff = $onSale ? (int)round((1 - (float)$product['sale_price'] / (float)$product['price']) * 100) : 0;
                         $image = sf_image($product['image_path']);
-                        $isNewest = $maxProductId > 0 && $productId >= ($maxProductId - 2);
-                        $isBestSelling = in_array($productId, $bestSellingIds, true);
+                        $isNewest = in_array($productId, $newestIds, true);
+                        $isFeatured = in_array($productId, $featuredIds, true);
                         ?>
                         <article class="sf-card">
                             <div class="sf-card-media">
@@ -269,8 +286,8 @@ page_start($pageTitle);
                                 <h2 class="sf-card-title"><?= h($product['name']) ?></h2>
                                 <?php if ($isNewest): ?>
                                     <span class="sf-tag-green">Newest</span>
-                                <?php elseif ($isBestSelling): ?>
-                                    <span class="sf-tag-green">Best selling</span>
+                                <?php elseif ($isFeatured): ?>
+                                    <span class="sf-tag-green">Featured</span>
                                 <?php endif; ?>
                             </div>
                             <p class="sf-card-sub"><?= h(sf_excerpt($product['description'], 45)) ?></p>
@@ -345,26 +362,19 @@ page_start($pageTitle);
                 <h3 class="sf-footer-heading">Store hours</h3>
                 <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
                 <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
-                <p class="sf-footer-hours"><a href="index.php#locations-contact">Locations &amp; contact</a></p>
+                <p class="sf-footer-hours"><a href="contact.php">Locations &amp; contact</a></p>
             </div>
 
             <div>
-                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
-                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
-                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
-                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
-                </form>
+                <h3 class="sf-footer-heading">Questions about your order?</h3>
+                <p class="sf-footer-copy">Send our team a message and we’ll get back to you.</p>
+                <a class="sf-btn sf-btn-dark" href="contact.php">Contact us</a>
             </div>
         </div>
 
         <div class="sf-footer-bottom">
             <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
-            <div class="sf-footer-socials">
-                <a href="index.php">Instagram</a>
-                <a href="index.php">Facebook</a>
-                <a href="index.php">YouTube</a>
-            </div>
+            <span>Fresh coffee, everyday rituals.</span>
         </div>
     </div>
 </footer>

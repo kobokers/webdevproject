@@ -54,7 +54,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
             <a href="<?= h($root) ?>faq.php" class="sf-nav-link">FAQ &amp; Shipping</a>
             <a href="<?= h($root) ?>index.php#brew-guides" class="sf-nav-link">Brew Guides</a>
             <a href="<?= h($root) ?>index.php#our-story" class="sf-nav-link">Our Story</a>
-            <a href="<?= h($root) ?>index.php#locations-contact" class="sf-nav-link">Locations &amp; Contact</a>
+            <a href="<?= h($root) ?>contact.php" class="sf-nav-link">Locations &amp; Contact</a>
             <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                 <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link">Products</a>
             <?php endif; ?>
@@ -63,7 +63,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
 
         <div class="sf-nav-right">
             <?php if (!$isAdminContext): ?>
-                <a href="<?= h($root) ?>deals.php" class="sf-nav-link"><svg class="sf-search-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.75" cy="6.75" r="4.75"></circle><path d="m10.25 10.25 3.5 3.5"></path></svg>Search</a>
+                <a href="<?= h($root) ?>deals.php#productSearch" class="sf-nav-link"><svg class="sf-search-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.75" cy="6.75" r="4.75"></circle><path d="m10.25 10.25 3.5 3.5"></path></svg>Search</a>
             <?php endif; ?>
             <?php if (!isset($_SESSION['user_id'])): ?>
                 <a href="<?= h($root) ?>login.php" class="sf-nav-link">Account / Login</a>
@@ -112,24 +112,17 @@ function page_end(bool $includeFooter = false): void
                 <h3 class="sf-footer-heading">Store hours</h3>
                 <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
                 <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
-                <p class="sf-footer-hours"><a href="<?= h($root) ?>index.php#locations-contact">Locations &amp; contact</a></p>
+                <p class="sf-footer-hours"><a href="<?= h($root) ?>contact.php">Locations &amp; contact</a></p>
             </div>
             <div>
-                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
-                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
-                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
-                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
-                </form>
+                <h3 class="sf-footer-heading">Questions about your order?</h3>
+                <p class="sf-footer-copy">Send our team a message and we’ll get back to you.</p>
+                <a class="sf-btn sf-btn-dark" href="<?= h($root) ?>contact.php">Contact us</a>
             </div>
         </div>
         <div class="sf-footer-bottom">
             <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
-            <div class="sf-footer-socials">
-                <a href="<?= h($root) ?>index.php">Instagram</a>
-                <a href="<?= h($root) ?>index.php">Facebook</a>
-                <a href="<?= h($root) ?>index.php">YouTube</a>
-            </div>
+            <span>Fresh coffee, everyday rituals.</span>
         </div>
     </div>
 </footer>

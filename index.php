@@ -57,25 +57,6 @@ $flavors = [
     ['Rich & bold', 'Dark'],
 ];
 
-// ---- Reviews (3 pages of 3 cards) ----
-$reviewPages = [
-    [
-        ['The Morning Ritual blend has earned a permanent spot on my counter.', 'Alex R.'],
-        ['Finally, a coffee that tastes as good at home as it does in the café.', 'Jamie L.'],
-        ['Fresh beans, thoughtful guides, and my best pour-over yet.', 'Morgan T.'],
-    ],
-    [
-        ['Sumatra Dark Roast has rich body without bitterness. A great morning cup.', 'Aina R.'],
-        ['Fast order and a super fresh aroma right out of the bag.', 'Daniel L.'],
-        ['Easy browsing and great value when I stock up on my weekly beans.', 'Farah T.'],
-    ],
-    [
-        ['The brew tips made my daily pour-over noticeably cleaner and sweeter.', 'Nadia K.'],
-        ['Consistent roast quality every time I reorder.', 'Haziq M.'],
-        ['Simple checkout and reliable stock availability.', 'Chloe W.'],
-    ],
-];
-
 page_start('Home');
 ?>
 <link rel="stylesheet" href="assets/css/storefront.css">
@@ -181,7 +162,7 @@ page_start('Home');
     </div>
 </section>
 
-<section class="home-section">
+<section class="home-section" id="brew-guides">
     <div class="sf-wrap">
         <div class="home-video-grid">
             <div class="home-video-box">
@@ -209,31 +190,12 @@ page_start('Home');
 <section class="home-section home-section-tight">
     <div class="sf-wrap">
         <div class="home-head">
-            <h2 class="home-h2">Good coffee. Happy people.</h2>
-            <div class="home-carousel-controls">
-                <button type="button" class="home-arrow" id="reviewPrev" aria-label="Previous reviews">&larr;</button>
-                <button type="button" class="home-arrow" id="reviewNext" aria-label="Next reviews">&rarr;</button>
-            </div>
+            <h2 class="home-h2">Coffee for your everyday</h2>
         </div>
-
-        <?php foreach ($reviewPages as $pageIndex => $reviews): ?>
-            <div class="home-reviews" data-review-page="<?= $pageIndex ?>"<?= $pageIndex === 0 ? '' : ' hidden' ?>>
-                <?php foreach ($reviews as [$quote, $author]): ?>
-                    <article class="home-review-card">
-                        <div>
-                            <div class="home-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <p class="home-quote">&ldquo;<?= h($quote) ?>&rdquo;</p>
-                        </div>
-                        <p class="home-reviewer"><strong><?= h($author) ?></strong> <span>&middot; &#10003; Verified buyer</span></p>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        <?php endforeach; ?>
-
-        <div class="home-dots" id="reviewDots">
-            <?php foreach ($reviewPages as $pageIndex => $reviews): ?>
-                <button type="button" class="home-dot<?= $pageIndex === 0 ? ' is-active' : '' ?>" aria-label="Show reviews page <?= $pageIndex + 1 ?>"></button>
-            <?php endforeach; ?>
+        <div class="home-reviews">
+            <article class="home-review-card"><div><h3>Freshly roasted</h3><p class="home-quote">Browse coffee selected for a fresh, everyday brew.</p></div></article>
+            <article class="home-review-card"><div><h3>Find your roast</h3><p class="home-quote">Use the roast and category filters to find a coffee that suits you.</p></div></article>
+            <article class="home-review-card"><div><h3>Brew at home</h3><p class="home-quote">Explore the brew guide for practical tips on your next cup.</p></div></article>
         </div>
     </div>
 </section>
@@ -252,8 +214,8 @@ page_start('Home');
                     <li><a href="deals.php">Shop all coffee</a></li>
                     <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
                     <li><a href="faq.php">FAQ &amp; Shipping</a></li>
-                    <li><a href="index.php">Brew guides</a></li>
-                    <li><a href="index.php">Our story</a></li>
+                    <li><a href="index.php#brew-guides">Brew guides</a></li>
+                    <li><a href="index.php#our-story">Our story</a></li>
                 </ul>
             </div>
 
@@ -261,26 +223,19 @@ page_start('Home');
                 <h3 class="sf-footer-heading">Store hours</h3>
                 <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
                 <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
-                <p class="sf-footer-hours"><a href="index.php">Locations &amp; contact</a></p>
+                <p class="sf-footer-hours"><a href="contact.php">Locations &amp; contact</a></p>
             </div>
 
             <div>
-                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
-                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
-                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
-                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
-                </form>
+                <h3 class="sf-footer-heading">Questions about your order?</h3>
+                <p class="sf-footer-copy">Send our team a message and we’ll get back to you.</p>
+                <a class="sf-btn sf-btn-dark" href="contact.php">Contact us</a>
             </div>
         </div>
 
         <div class="sf-footer-bottom">
             <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
-            <div class="sf-footer-socials">
-                <a href="index.php">Instagram</a>
-                <a href="index.php">Facebook</a>
-                <a href="index.php">YouTube</a>
-            </div>
+            <span>Fresh coffee, everyday rituals.</span>
         </div>
     </div>
 </footer>

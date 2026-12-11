@@ -353,7 +353,7 @@ page_start('Locations & Contact', '');
       <a href="index.php">Home</a> / Locations &amp; Contact
     </nav>
     <h1 class="contact-title">Locations &amp; Contact</h1>
-    <p class="contact-lead">Come for the coffee. Stay a while — visit a café or send us a message, we’d love to hear from you.</p>
+    <p class="contact-lead">Send us a message with questions about coffee, orders, or café details.</p>
   </header>
 
   <div class="contact-grid">
@@ -446,18 +446,18 @@ page_start('Locations & Contact', '');
     <aside class="contact-card" aria-labelledby="local-cafe-heading">
       <div class="contact-card-head">
         <h2 id="local-cafe-heading">Find your local café</h2>
-        <p class="contact-card-sub">Visit our spots for pour-overs, espresso, and fresh roasts.</p>
+        <p class="contact-card-sub">Confirmed café locations and hours will appear here when available.</p>
       </div>
 
       <div class="cafe-locations">
         <div class="cafe-item">
           <h3>Central café</h3>
-          <p>12 Brew Lane, Central District<br>50000 Kuala Lumpur</p>
+          <p>Location details to be confirmed.</p>
         </div>
 
         <div class="cafe-item">
           <h3>Roastery &amp; coffee bar</h3>
-          <p>28 Roastery Road<br>46200 Petaling Jaya, Selangor</p>
+          <p>Location details to be confirmed.</p>
         </div>
       </div>
 
@@ -467,11 +467,11 @@ page_start('Locations & Contact', '');
           <tbody>
             <tr>
               <td>Monday – Friday</td>
-              <td>7:00 am – 6:00 pm</td>
+              <td>To be confirmed</td>
             </tr>
             <tr>
               <td>Saturday – Sunday</td>
-              <td>8:00 am – 5:00 pm</td>
+              <td>To be confirmed</td>
             </tr>
           </tbody>
         </table>
@@ -480,30 +480,24 @@ page_start('Locations & Contact', '');
       <div class="direct-info">
         <div class="direct-row">
           <strong>Phone</strong>
-          <span>+60 3 0000 0000</span>
+          <span>Please use the contact form.</span>
         </div>
         <div class="direct-row">
           <strong>Email</strong>
-          <span>hello@coffee.example</span>
+          <span>Contact details to be confirmed.</span>
         </div>
       </div>
 
       <div class="map-embed-wrap">
-        <iframe
-          title="Coffee / Co. Kuala Lumpur Map"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=101.6750%2C3.1250%2C101.7150%2C3.1650&amp;layer=mapnik"
-          loading="lazy"
-        ></iframe>
+        <p class="contact-note">Map details will be added when the café locations are confirmed.</p>
       </div>
 
       <a
-        href="https://www.google.com/maps/search/?api=1&query=50000+Kuala+Lumpur"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#send-message-heading"
         class="btn-outline-coffee"
-      >Get directions &#8599;</a>
+      >Contact us &#8599;</a>
 
-      <p class="contact-note" style="margin-top: 0.85rem;">Sample café addresses and contact details.</p>
+      <p class="contact-note" style="margin-top: 0.85rem;">Café information is pending confirmation.</p>
     </aside>
   </div>
 </div>
@@ -521,7 +515,8 @@ page_start('Locations & Contact', '');
                 <ul class="sf-footer-list">
                     <li><a href="deals.php">Shop all coffee</a></li>
                     <li><a href="deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
-                    <li><a href="index.php">Brew guides</a></li>
+                    <li><a href="faq.php">FAQ &amp; Shipping</a></li>
+                    <li><a href="index.php#brew-guides">Brew guides</a></li>
                     <li><a href="index.php">Our story</a></li>
                 </ul>
             </div>
@@ -534,22 +529,15 @@ page_start('Locations & Contact', '');
             </div>
 
             <div>
-                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
-                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
-                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
-                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
-                </form>
+                <h3 class="sf-footer-heading">Questions about your order?</h3>
+                <p class="sf-footer-copy">Send our team a message and we’ll get back to you.</p>
+                <a class="sf-btn sf-btn-dark" href="contact.php">Contact us</a>
             </div>
         </div>
 
         <div class="sf-footer-bottom">
             <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
-            <div class="sf-footer-socials">
-                <a href="index.php">Instagram</a>
-                <a href="index.php">Facebook</a>
-                <a href="index.php">YouTube</a>
-            </div>
+            <span>Fresh coffee, everyday rituals.</span>
         </div>
     </div>
 </footer>
