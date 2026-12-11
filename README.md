@@ -2,6 +2,33 @@
 
 The backend contribution provides customer accounts, product administration and order placement. It uses PHP 8.1+ with PDO MySQL and an InnoDB database. The storefront currency is Malaysian ringgit (RM).
 
+## Run on CachyOS or Arch Linux
+
+The project needs PHP with PDO MySQL and MariaDB. Initialize MariaDB once after installing it, then start the service:
+
+```sh
+sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
+sudo systemctl enable --now mariadb
+```
+
+If MariaDB has already been initialized, skip `mariadb-install-db` and just start the service. Create the tables and demo catalog from the project directory:
+
+```sh
+sudo mariadb < database/schema.sql
+sudo mariadb < database/seed.sql
+sudo mariadb -e "CREATE USER IF NOT EXISTS 'coffee_app'@'127.0.0.1' IDENTIFIED BY 'coffee-dev'; GRANT ALL PRIVILEGES ON coffee_shop.* TO 'coffee_app'@'127.0.0.1';"
+```
+
+Start PHP's local development server with its MySQL driver enabled:
+
+```sh
+env COFFEE_DB_USER=coffee_app COFFEE_DB_PASSWORD=coffee-dev php -d extension=pdo_mysql -S 127.0.0.1:8000
+```
+
+Then open [the storefront](http://127.0.0.1:8000). Register at [the account page](http://127.0.0.1:8000/login.php) to create a local account. To test product administration, promote that account with `sudo mariadb -e "UPDATE coffee_shop.users SET role = 'admin' WHERE email = 'your-email@example.test';"`, sign out and back in, then visit [Admin Products](http://127.0.0.1:8000/admin/products.php).
+
+Stop the development server with Ctrl+C. The sample database user and password above are for local development only.
+
 ## Run on XAMPP
 
 1. Place this project in the XAMPP document root under `webdevproject` (for example, `C:\xampp\htdocs\webdevproject`).
@@ -33,3 +60,5 @@ PDO defaults to `127.0.0.1`, database `coffee_shop`, and the standard local XAMP
 ## GitHub workflow
 
 Create a feature branch from the latest shared branch in GitHub Desktop. Add or integrate these files, review the changed files, commit, publish the branch and open a pull request for a teammate to review. If the repository already has a schema, layout or cart contract, reconcile those shared files with the owners during integration.
+
+GitHub Actions runs on pushes and pull requests to `main`. It checks PHP syntax on PHP 8.1 and 8.5, loads the schema and sample data into MariaDB, then verifies database connectivity, required tables and seed data. There is no automatic deployment configured because this project has no deployment host yet.
