@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 function page_start(string $title, string $root = ''): void
 {
+    global $pageRoot;
+    $pageRoot = $root;
+
     $cartCount = 0;
     if (!empty($_SESSION['cart']) && is_array($_SESSION['cart'])) {
         foreach ($_SESSION['cart'] as $qty) {
@@ -68,7 +71,55 @@ function page_start(string $title, string $root = ''): void
     <?php
 }
 
-function page_end(): void
+function page_end(bool $includeFooter = false): void
 {
-    echo '</main></body></html>';
+    global $pageRoot;
+    $root = $pageRoot ?? '';
+    echo '</main>';
+    if ($includeFooter) {
+        ?>
+<footer class="sf-footer" id="locations-contact">
+    <div class="sf-wrap">
+        <div class="sf-footer-grid">
+            <div>
+                <p class="sf-footer-brand">COFFEE / CO.</p>
+                <p class="sf-footer-copy">Good coffee. Everyday rituals.</p>
+            </div>
+            <div>
+                <h3 class="sf-footer-heading">Quick links</h3>
+                <ul class="sf-footer-list">
+                    <li><a href="<?= h($root) ?>deals.php">Shop all coffee</a></li>
+                    <li><a href="<?= h($root) ?>deals.php?category%5B%5D=Brewing+Gear">Brewing gear</a></li>
+                    <li><a href="<?= h($root) ?>index.php#brew-guides">Brew guides</a></li>
+                    <li><a href="<?= h($root) ?>index.php#our-story">Our story</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="sf-footer-heading">Store hours</h3>
+                <p class="sf-footer-hours">Mon&ndash;Fri 7:00 am &ndash; 6:00 pm</p>
+                <p class="sf-footer-hours">Sat&ndash;Sun 8:00 am &ndash; 5:00 pm</p>
+                <p class="sf-footer-hours"><a href="<?= h($root) ?>index.php#locations-contact">Locations &amp; contact</a></p>
+            </div>
+            <div>
+                <h3 class="sf-footer-heading">A little more coffee in your inbox.</h3>
+                <p class="sf-footer-copy">Fresh drops, brew tips, and shop news.</p>
+                <form class="sf-newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+                    <input type="email" class="sf-newsletter-input" placeholder="Your email address" aria-label="Your email address">
+                    <button type="submit" class="sf-btn sf-btn-dark sf-newsletter-btn">Sign up</button>
+                </form>
+            </div>
+        </div>
+        <div class="sf-footer-bottom">
+            <span>&copy; 2026 Coffee / Co. All rights reserved.</span>
+            <div class="sf-footer-socials">
+                <a href="<?= h($root) ?>index.php">Instagram</a>
+                <a href="<?= h($root) ?>index.php">Facebook</a>
+                <a href="<?= h($root) ?>index.php">YouTube</a>
+            </div>
+        </div>
+    </div>
+</footer>
+        <?php
+    }
+    echo '</body></html>';
 }

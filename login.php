@@ -109,4 +109,4 @@ page_start('Your coffee account');
         <?php endif; ?>
     </div>
 </section>
-<?php page_end(); ?>
+<?php page_end(true); ?>
