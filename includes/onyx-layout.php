@@ -17,6 +17,8 @@ function page_start(string $title, string $root = ''): void
     <nav aria-label="Main navigation">
         <strong>Coffee Shop</strong>
         <a href="<?= h($root) ?>shop/checkout.php">Checkout</a>
+        <a href="<?= h($root) ?>shipping.php">Shipping</a>
+        <a href="<?= h($root) ?>faq.php">FAQ</a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
             <a href="<?= h($root) ?>admin/products.php">Products</a>
         <?php endif; ?>
