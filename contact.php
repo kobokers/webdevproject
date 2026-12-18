@@ -94,9 +94,10 @@ page_start('Locations & Contact', '');
   }
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
     align-items: start;
+    gap: 2rem;
+   
   }
   .contact-card {
     background: #fffdf9;
@@ -181,7 +182,7 @@ page_start('Locations & Contact', '');
     box-shadow: 0 0 0 3px rgba(79, 43, 29, 0.12);
   }
   .contact-field textarea {
-    min-height: 7.25rem;
+    min-height: 16.25rem;
     resize: vertical;
   }
   .contact-hint {
@@ -350,7 +351,7 @@ page_start('Locations & Contact', '');
 <div class="contact-page">
   <header class="contact-header">
     <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-      <a href="index.php">Home</a> / Locations &amp; Contact
+      <a href="index.php">Home</a><a href="contact.php">/ Locations &amp; Contact</a>
     </nav>
     <h1 class="contact-title">Locations &amp; Contact</h1>
     <p class="contact-lead">Send us a message with questions about coffee, orders, or café details.</p>
@@ -427,7 +428,7 @@ page_start('Locations & Contact', '');
             id="message"
             name="message"
             placeholder="How can we help?"
-            maxlength="3000"
+            maxlength="5000"
             required
           ><?= h($message) ?></textarea>
         </div>
@@ -446,18 +447,18 @@ page_start('Locations & Contact', '');
     <aside class="contact-card" aria-labelledby="local-cafe-heading">
       <div class="contact-card-head">
         <h2 id="local-cafe-heading">Find your local café</h2>
-        <p class="contact-card-sub">Confirmed café locations and hours will appear here when available.</p>
+        <p class="contact-card-sub">Visit us in person or reach out using the details below.</p>
       </div>
 
-      <div class="cafe-locations">
+     <div class="cafe-locations">
         <div class="cafe-item">
           <h3>Central café</h3>
-          <p>Location details to be confirmed.</p>
+          <p>Jalan Universiti 1, 86400 Parit Raja, Batu Pahat, Johor</p>
         </div>
 
         <div class="cafe-item">
           <h3>Roastery &amp; coffee bar</h3>
-          <p>Location details to be confirmed.</p>
+          <p>No. 12, Jalan Kluang, 83000 Batu Pahat, Johor</p>
         </div>
       </div>
 
@@ -467,11 +468,11 @@ page_start('Locations & Contact', '');
           <tbody>
             <tr>
               <td>Monday – Friday</td>
-              <td>To be confirmed</td>
+              <td>8:00 AM – 6:00 PM</td>
             </tr>
             <tr>
               <td>Saturday – Sunday</td>
-              <td>To be confirmed</td>
+              <td>9:00 AM – 5:00 PM</td>
             </tr>
           </tbody>
         </table>
@@ -480,16 +481,25 @@ page_start('Locations & Contact', '');
       <div class="direct-info">
         <div class="direct-row">
           <strong>Phone</strong>
-          <span>Please use the contact form.</span>
+          <span>+60 7-453 7000</span>
         </div>
         <div class="direct-row">
           <strong>Email</strong>
-          <span>Contact details to be confirmed.</span>
+          <span>hello@coffeeco.com.my</span>
         </div>
       </div>
 
-      <div class="map-embed-wrap">
-        <p class="contact-note">Map details will be added when the café locations are confirmed.</p>
+  <div class="map-embed-wrap" style="padding: 0; border: 0; background: transparent;">
+        <iframe
+          title="Coffee / Co. Central Café Location"
+          src="https://maps.google.com/maps?q=Parit+Raja,+Batu+Pahat,+Johor&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="280"
+          style="border: 0; border-radius: 12px; display: block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
 
       <a
@@ -497,7 +507,7 @@ page_start('Locations & Contact', '');
         class="btn-outline-coffee"
       >Contact us &#8599;</a>
 
-      <p class="contact-note" style="margin-top: 0.85rem;">Café information is pending confirmation.</p>
+      <p class="contact-note" style="margin-top: 0.85rem;">Walk-ins welcome daily during opening hours.</p>
     </aside>
   </div>
 </div>
@@ -523,7 +533,7 @@ page_start('Locations & Contact', '');
 
             <div>
                 <h3 class="sf-footer-heading">Store hours</h3>
-                <p class="sf-footer-hours">Opening hours to be confirmed.</p>
+                <p class="sf-footer-hours">Mon–Fri: 8:00 AM – 6:00 PM<br>Sat–Sun: 9:00 AM – 5:00 PM</p>
                 <p class="sf-footer-hours"><a href="contact.php">Locations &amp; contact</a></p>
             </div>
 
