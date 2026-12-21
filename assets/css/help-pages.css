@@ -1,0 +1,387 @@
+/* Styles shared by the FAQ page and the Shipping page */
+
+.help-page {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Banner: text on the left, photo on the right ===== */
+.help-hero {
+    position: relative;   /* the photo is placed inside this banner */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 320px;
+    background: #2a1a13;
+    color: white;
+}
+
+.help-hero-text {
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    align-self: center;   /* centre the text from top to bottom */
+    padding: 40px 48px 40px 20px;
+}
+
+.help-hero h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.help-hero p {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: #e8dccf;
+}
+
+.help-hero-photo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;    /* fill the space without stretching the photo */
+}
+
+/* ===== Sections ===== */
+.help-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.help-page h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+}
+
+.help-lead {
+    margin: 0 0 20px;
+    color: #4a4a4a;
+}
+
+/* Dark band at the end of the page */
+.help-contact {
+    background: #2a1a13;
+    color: white;
+    padding: 32px 0;
+}
+
+.help-contact .sf-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.help-contact p {
+    margin: 0;
+    color: #e8dccf;
+}
+
+.help-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.help-buttons .sf-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.help-button-outline {
+    border-color: white;
+    color: white;
+}
+
+/* ===== Shipping page: delivery labels on cardboard ===== */
+.cardboard {
+    background: #cda67c;
+}
+
+.cardboard .help-lead {
+    color: #2a1a13;
+}
+
+.labels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.label-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #181818;
+}
+
+.label-card h3 {
+    flex-grow: 1;          /* keeps the prices lined up */
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-bottom: 1px solid #181818;
+}
+
+.label-fee {
+    margin: 0;
+    padding: 16px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.label-time {
+    margin: 0;
+    padding: 10px 16px;
+    border-top: 1px dashed #181818;
+}
+
+.label-note {
+    margin: 16px 0 0;
+}
+
+/* ===== Shipping page: three steps ===== */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps li {
+    border-top: 2px solid #181818;
+    padding-top: 14px;
+}
+
+.steps h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.steps p {
+    margin: 0;
+    color: #4a4a4a;
+}
+
+/* ===== Shipping page: address advice and example ===== */
+.address-band {
+    background: #f3ede4;
+}
+
+.address-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.address-columns ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+}
+
+.address-columns li {
+    margin-bottom: 6px;
+}
+
+.address-example {
+    background: white;
+    border: 1px solid #181818;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.address-example p {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #4a4a4a;
+}
+
+.address-example address {
+    font-style: normal;
+}
+
+/* ===== FAQ page: search box ===== */
+.faq-search-wrapper {
+    position: relative;
+}
+
+.faq-search {
+    width: 100%;
+    padding: 12px 44px 12px 16px;
+    border: none;
+    background: white;
+    font-size: 14px;
+}
+
+.faq-clear {
+    display: none;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #181818;
+    font-size: 14px;
+}
+
+.faq-clear.visible {
+    display: block;
+}
+
+/* ===== FAQ page: categories on the left, questions on the right ===== */
+.faq-layout {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.faq-categories {
+    position: sticky;      /* stays in view while scrolling */
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-categories button {
+    width: 100%;
+    padding: 9px 14px;
+    border: none;
+    border-left: 3px solid #d8c9b9;
+    background: none;
+    color: #4a4a4a;
+    font-size: 14px;
+    text-align: left;
+}
+
+.faq-categories button:hover {
+    color: #181818;
+    border-color: #181818;
+}
+
+.faq-categories button.active {
+    background: #181818;
+    border-color: #181818;
+    color: white;
+    font-weight: 600;
+}
+
+.faq-group {
+    margin-bottom: 32px;
+}
+
+.faq-group h2 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.faq-item {
+    border-bottom: 1px solid #d8c9b9;
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;      /* hide the browser's own arrow */
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:hover {
+    color: #6b3420;
+}
+
+/* Plus sign when closed, minus sign when open */
+.faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-item p {
+    max-width: 620px;
+    margin: 0;
+    padding-bottom: 16px;
+    color: #4a4a4a;
+}
+
+.faq-empty {
+    display: none;
+    font-size: 15px;
+}
+
+/* ===== Small screens: put everything in one column ===== */
+@media (max-width: 800px) {
+    .help-hero,
+    .labels,
+    .steps,
+    .address-columns,
+    .faq-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .help-hero-text {
+        max-width: none;
+        padding: 32px 20px;
+    }
+
+    .help-hero h1 {
+        font-size: 28px;
+    }
+
+    .help-hero-photo {
+        position: static;
+        width: 100%;
+        height: 200px;
+    }
+
+    .help-section {
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+
+    .address-columns,
+    .faq-layout {
+        gap: 32px;
+    }
+
+    .faq-categories {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .faq-categories button {
+        width: auto;
+        border: 1px solid #d8c9b9;
+        padding: 8px 12px;
+    }
+
+    .help-contact .sf-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
