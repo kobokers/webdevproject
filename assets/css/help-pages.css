@@ -10,17 +10,22 @@
     position: relative;   /* the photo is placed inside this banner */
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: 320px;
+    width: calc(100% - 40px);   /* leave 20px of space on each side */
+    max-width: 1160px;
+    margin: 20px auto;
+    min-height: 340px;
+    overflow: hidden;     /* keep the photo inside the rounded corners */
+    border-radius: 24px;
     background: #2a1a13;
     color: white;
 }
 
 .help-hero-text {
-    width: 100%;
-    max-width: 600px;
-    margin-left: auto;
+    position: relative;
+    z-index: 1;           /* keep the text in front of the photo */
     align-self: center;   /* centre the text from top to bottom */
-    padding: 40px 48px 40px 20px;
+    max-width: 520px;
+    padding: 40px 20px 40px 48px;
 }
 
 .help-hero h1 {
@@ -39,10 +44,36 @@
 .help-hero-photo {
     position: absolute;
     top: 0;
-    left: 50%;
-    width: 50%;
+    left: 40%;
+    width: 60%;
     height: 100%;
     object-fit: cover;    /* fill the space without stretching the photo */
+}
+
+/* A brown layer that slowly becomes clear, so the photo has no hard edge */
+.help-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, #2a1a13, transparent 60%);
+}
+
+/* Soft corners for the button, search box and white boxes */
+.help-page .sf-btn,
+.faq-search {
+    border-radius: 10px;
+}
+
+.faq-categories button.active {
+    border-radius: 10px;
+}
+
+.label-card,
+.address-example {
+    border-radius: 14px;
 }
 
 /* ===== Sections ===== */
@@ -344,7 +375,12 @@
 
     .help-hero-text {
         max-width: none;
-        padding: 32px 20px;
+        padding: 28px 24px;
+    }
+
+    /* The photo is below the text here, so no fade is needed */
+    .help-hero::after {
+        display: none;
     }
 
     .help-hero h1 {
@@ -378,6 +414,7 @@
         width: auto;
         border: 1px solid #d8c9b9;
         padding: 8px 12px;
+        border-radius: 10px;
     }
 
     .help-contact .sf-wrap {

@@ -13,7 +13,8 @@ $deliveryAreas = [
 page_start('Shipping Information', '', false);
 ?>
 
-<link rel="stylesheet" href="assets/css/help-pages.css">
+<!-- Change the number after ?v= when the CSS changes, so browsers load the new file -->
+<link rel="stylesheet" href="assets/css/help-pages.css?v=3">
 
 <div class="help-page">
 
