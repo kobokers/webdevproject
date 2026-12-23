@@ -3,210 +3,47 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/site-layout.php';
 
-page_start('Frequently Asked Questions');
+// false = do not print the automatic title, because we add our own <h1> below
+page_start('Frequently Asked Questions', '', false);
 ?>
 
-<style>
-.faq-page {
-    max-width: 52rem;
-    margin: auto;
-    padding-bottom: 2rem;
-}
+<!-- Change the number after ?v= when the CSS changes, so browsers load the new file -->
+<link rel="stylesheet" href="assets/css/help-pages.css?v=3">
 
-.faq-intro {
-    text-align: center;
-    padding: 2.5rem 1rem;
-}
+<div class="help-page">
 
-.faq-intro h2 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-bottom: .5rem;
-}
+    <!-- BANNER WITH SEARCH -->
+    <section class="help-hero">
+        <div class="help-hero-text">
+            <h1>How can we help you?</h1>
+            <p>
+                Find answers to common questions about our coffee shop,
+                accounts and orders.
+            </p>
 
-.faq-intro p {
-    color: #806653;
-}
+            <div class="faq-search-wrapper">
+                <input
+                    type="search"
+                    id="faqSearch"
+                    class="faq-search"
+                    placeholder="Search for a question..."
+                    aria-label="Search frequently asked questions"
+                >
 
-.faq-search-wrapper {
-    position: relative;
-    max-width: 38rem;
-    margin: 1.5rem auto;
-}
-
-.faq-search {
-    width: 100%;
-    display: block;
-    padding: .9rem 3rem .9rem 1rem;
-    border-radius: 8px;
-    background: white;
-}
-
-.faq-clear {
-    position: absolute;
-    right: .7rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    color: #6b3420;
-    border: none;
-    padding: .3rem;
-    cursor: pointer;
-    display: none;
-}
-
-.faq-clear.visible {
-    display: block;
-}
-
-.faq-categories {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .6rem;
-    margin: 1.5rem 0 2rem;
-}
-
-.faq-categories button {
-    border-radius: 30px;
-    padding: .55rem 1rem;
-    transition: background .2s, color .2s;
-}
-
-.faq-categories button.active,
-.faq-categories button:hover {
-    background: #806653;
-    color: white;
-}
-
-.faq-group {
-    margin-bottom: 2rem;
-}
-
-.faq-group h2 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-}
-
-.faq-item {
-    border-bottom: 1px solid #d8c9b9;
-    padding: 1rem 0;
-}
-
-.faq-item summary {
-    cursor: pointer;
-    font-weight: 600;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-}
-
-.faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq-item summary::after {
-    content: '+';
-    color: #6b3420;
-    font-size: 1.4rem;
-    flex-shrink: 0;
-}
-
-.faq-item[open] summary::after {
-    content: '−';
-}
-
-.faq-item p {
-    color: #66564a;
-    margin-bottom: 0;
-    padding-top: .6rem;
-}
-
-.faq-empty {
-    text-align: center;
-    padding: 2rem;
-    display: none;
-    color: #806653;
-}
-
-.faq-contact {
-    background: #eee5d9;
-    border-radius: 12px;
-    padding: 2rem;
-    text-align: center;
-    margin: 3rem 0;
-}
-
-.faq-contact h2 {
-    margin-top: 0;
-}
-
-.faq-contact a {
-    display: inline-block;
-    margin-top: .7rem;
-    background: #4f2b1d;
-    color: white;
-    text-decoration: none;
-    padding: .7rem 1.2rem;
-    border-radius: 6px;
-}
-
-.faq-contact a:hover {
-    background: #6b3420;
-}
-
-.faq-item[hidden],
-.faq-group[hidden] {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    .faq-intro {
-        padding: 1.5rem 0;
-    }
-
-    .faq-categories {
-        gap: .5rem;
-    }
-
-    .faq-categories button {
-        font-size: .85rem;
-        padding: .5rem .8rem;
-    }
-
-    .faq-contact {
-        padding: 1.5rem 1rem;
-    }
-}
-</style>
-
-<div class="faq-page">
-
-    <section class="faq-intro">
-        <h2>How Can We Help You?</h2>
-        <p>
-            Find answers to common questions about our coffee shop,
-            accounts and orders.
-        </p>
-
-        <div class="faq-search-wrapper">
-            <input
-                type="search"
-                id="faqSearch"
-                class="faq-search"
-                placeholder="Search for a question..."
-                aria-label="Search frequently asked questions"
-            >
-
-            <button
-                type="button"
-                id="faqClear"
-                class="faq-clear"
-                aria-label="Clear search"
-            >✕</button>
+                <button
+                    type="button"
+                    id="faqClear"
+                    class="faq-clear"
+                    aria-label="Clear search"
+                >✕</button>
+            </div>
         </div>
+        <img class="help-hero-photo" src="assets/images/hero-coffee.jpg"
+             alt="A cup of latte beside roasted coffee beans">
     </section>
+
+    <!-- CATEGORIES AND QUESTIONS -->
+    <div class="sf-wrap help-section faq-layout">
 
     <div class="faq-categories" aria-label="FAQ categories">
 
@@ -237,6 +74,7 @@ page_start('Frequently Asked Questions');
 
     </div>
 
+    <div>
     <div id="faqContent">
 
         <!-- ACCOUNT QUESTIONS -->
@@ -330,16 +168,21 @@ page_start('Frequently Asked Questions');
         No questions found. Try another search.
     </p>
 
+    </div>
+    </div>
+
     <!-- CONTACT SECTION -->
-    <section class="faq-contact">
-        <h2>Still Have Questions?</h2>
-
-        <p>
-            Need more assistance? Please contact the coffee shop team
-            through the available support channel.
-        </p>
-
-        <a href="contact.php">Contact the Coffee / Co. team</a>
+    <section class="help-contact">
+        <div class="sf-wrap">
+            <div>
+                <h2>Still have a question?</h2>
+                <p>Check our delivery fees or send our team a message.</p>
+            </div>
+            <div class="help-buttons">
+                <a href="shipping.php" class="sf-btn sf-btn-light">See delivery fees</a>
+                <a href="contact.php" class="sf-btn help-button-outline">Contact us</a>
+            </div>
+        </div>
     </section>
 
 </div>
@@ -448,5 +291,9 @@ clearButton.addEventListener('click', () => {
 </script>
 
 <?php
-page_end();
+// Show the walking coffee cup
+require __DIR__ . '/includes/welcome-cartoon.php';
+
+// true = show the website footer
+page_end(true);
 ?>

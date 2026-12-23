@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
-require_once __DIR__ . '/includes/onyx-layout.php';
+require_once __DIR__ . '/includes/site-layout.php';
 
 
 $deliveryAreas = [
@@ -9,141 +9,119 @@ $deliveryAreas = [
     ['area' => 'Johor',   'fee' => '15.00', 'time' => '5 to 7 working days'],
 ];
 
-page_start('Shipping Information');
+// false = do not print the automatic title, because we add our own <h1> below
+page_start('Shipping Information', '', false);
 ?>
 
-<style>
-.shipping-page {
-    max-width: 52rem;
-    padding-bottom: 2rem;
-}
+<!-- Change the number after ?v= when the CSS changes, so browsers load the new file -->
+<link rel="stylesheet" href="assets/css/help-pages.css?v=3">
 
-.shipping-intro {
-    color: #66564a;
-}
+<div class="help-page">
 
-.shipping-page section {
-    margin-top: 2.5rem;
-}
-
-/* The three steps sit side by side */
-.shipping-steps {
-    display: flex;
-    gap: 1rem;
-}
-
-.shipping-step {
-    flex: 1;
-    background: white;
-    border: 1px solid #d8c9b9;
-    border-radius: 8px;
-    padding: 1.2rem;
-}
-
-.shipping-step h3 {
-    margin-top: 0;
-}
-
-.shipping-help {
-    background: #eee5d9;
-    border-radius: 12px;
-    padding: 1.5rem;
-}
-
-.shipping-help h2 {
-    margin-top: 0;
-}
-
-/* On small screens, stack the steps on top of each other */
-@media (max-width: 600px) {
-    .shipping-steps {
-        flex-direction: column;
-    }
-}
-</style>
-
-<div class="shipping-page">
-
-    <p class="shipping-intro">
-        We deliver coffee across Malaysia. Find your area below to see
-        the delivery fee and estimated delivery time.
-    </p>
-
-    <!-- DELIVERY FEES TABLE -->
-    <section>
-        <h2>Delivery Fees and Times</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Area</th>
-                        <th scope="col">Fee (RM)</th>
-                        <th scope="col">Estimated time</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Repeat one table row for each delivery area -->
-                    <?php foreach ($deliveryAreas as $delivery): ?>
-                        <tr>
-                            <td><?= h($delivery['area']) ?></td>
-                            <td><?= h($delivery['fee']) ?></td>
-                            <td><?= h($delivery['time']) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+    <!-- BANNER -->
+    <section class="help-hero">
+        <div class="help-hero-text">
+            <h1>Shipping information</h1>
+            <p>
+                Find your area to see the delivery fee and how long your
+                coffee takes to arrive.
+            </p>
+            <a href="deals.php" class="sf-btn sf-btn-light">Shop coffee</a>
         </div>
+        <img class="help-hero-photo" src="assets/images/roastery.jpg"
+             alt="Sacks of coffee beans beside a roasting machine">
+    </section>
 
-        <p>
-            The total shown at checkout is for products only and does not
-            include the delivery fee.
-        </p>
+    <!-- DELIVERY FEES -->
+    <section class="help-section cardboard">
+        <div class="sf-wrap">
+            <h2>Delivery fees and times</h2>
+            <p class="help-lead">Times are estimates and count working days only.</p>
+
+            <div class="labels">
+                <!-- Repeat one label for each delivery area -->
+                <?php foreach ($deliveryAreas as $delivery): ?>
+                    <article class="label-card">
+                        <h3><?= h($delivery['area']) ?></h3>
+                        <p class="label-fee">RM <?= h($delivery['fee']) ?></p>
+                        <p class="label-time">Arrives in <?= h($delivery['time']) ?></p>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+
+            <p class="label-note">
+                The total shown at checkout is for products only and does not
+                include the delivery fee.
+            </p>
+        </div>
     </section>
 
     <!-- HOW DELIVERY WORKS -->
-    <section>
-        <h2>How Delivery Works</h2>
+    <section class="help-section">
+        <div class="sf-wrap">
+            <h2>How delivery works</h2>
 
-        <div class="shipping-steps">
-            <div class="shipping-step">
-                <h3>1. Order</h3>
-                <p>Sign in, check your cart and enter your delivery details.</p>
-            </div>
-
-            <div class="shipping-step">
-                <h3>2. Prepare</h3>
-                <p>We process your order and pack your products.</p>
-            </div>
-
-            <div class="shipping-step">
-                <h3>3. Deliver</h3>
-                <p>Your order is shipped to the address you gave us.</p>
-            </div>
+            <ol class="steps">
+                <li>
+                    <h3>1. You order</h3>
+                    <p>Sign in, check your cart and enter your delivery details.</p>
+                </li>
+                <li>
+                    <h3>2. We pack</h3>
+                    <p>We process your order and pack your products.</p>
+                </li>
+                <li>
+                    <h3>3. We ship</h3>
+                    <p>Your order is shipped to the address you gave us.</p>
+                </li>
+            </ol>
         </div>
     </section>
 
     <!-- ADDRESS ADVICE -->
-    <section>
-        <h2>Before You Order</h2>
-        <ul>
-            <li>Enter the full name of the person receiving the order.</li>
-            <li>Include your unit number, street, postcode, city and state.</li>
-            <li>Check your address carefully before placing the order.</li>
-        </ul>
+    <section class="help-section address-band">
+        <div class="sf-wrap address-columns">
+            <div>
+                <h2>Get your address right</h2>
+                <ul>
+                    <li>Enter the full name of the person receiving the order.</li>
+                    <li>Include your unit number, street, postcode, city and state.</li>
+                    <li>Check your address carefully before placing the order.</li>
+                </ul>
+            </div>
+
+            <div class="address-example">
+                <p>Example address</p>
+                <address>
+                    <strong>Your Full Name</strong><br>
+                    Unit 12-3, Jalan Contoh<br>
+                    50450 Kuala Lumpur<br>
+                    Wilayah Persekutuan
+                </address>
+            </div>
+        </div>
     </section>
 
-    <!-- HELP SECTION -->
-    <section class="shipping-help">
-        <h2>Have a Question?</h2>
-        <p>
-            Read our <a href="faq.php">frequently asked questions</a>
-            about accounts, orders and delivery.
-        </p>
+    <!-- HELP -->
+    <section class="help-contact">
+        <div class="sf-wrap">
+            <div>
+                <h2>Still have a question?</h2>
+                <p>Read our common questions or send our team a message.</p>
+            </div>
+            <div class="help-buttons">
+                <a href="faq.php" class="sf-btn sf-btn-light">Read the FAQ</a>
+                <a href="contact.php" class="sf-btn help-button-outline">Contact us</a>
+            </div>
+        </div>
     </section>
 
 </div>
 
 <?php
-page_end();
+// Show the walking coffee cup
+require __DIR__ . '/includes/welcome-cartoon.php';
+
+// true = show the website footer
+page_end(true);
 ?>
