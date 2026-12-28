@@ -38,7 +38,7 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= h($root) ?>assets/css/base.css">
-    <link rel="stylesheet" href="<?= h($root) ?>assets/css/storefront.css">
+    <link rel="stylesheet" href="<?= h($root) ?>assets/css/storefront.css?v=2">
     <?php if ($pageClass !== ''): ?><link rel="stylesheet" href="<?= h($root) ?>assets/css/portal.css"><?php endif; ?>
 </head>
 <body<?= $pageClass !== '' ? ' class="' . h($pageClass) . '"' : '' ?>>
@@ -46,6 +46,13 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
     <nav class="sf-nav" aria-label="Main navigation">
         <a href="<?= h($root) ?>index.php" class="sf-brand">COFFEE / CO.</a>
 
+        <button type="button" class="sf-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sfNavMenu">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+        </button>
+
+        <div class="sf-nav-menu" id="sfNavMenu">
         <div class="sf-nav-center">
             <?php if ($isAdminPage): ?>
                 <a href="<?= h($root) ?>admin/products.php" class="sf-nav-link<?= $currentScript === 'products.php' ? ' is-active' : '' ?>">Products</a>
@@ -81,8 +88,20 @@ function page_start(string $title, string $root = '', bool $showHeading = true):
                 <a href="<?= h($cartHref) ?>" class="sf-cart-pill">Cart (<?= $cartCount ?>)</a>
             <?php endif; ?>
         </div>
+        </div>
     </nav>
 </header>
+<script>
+(function () {
+    var btn = document.querySelector('.sf-nav-toggle');
+    var menu = document.getElementById('sfNavMenu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+        var open = menu.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+})();
+</script>
 <main>
     <?php if ($showHeading): ?><h1><?= h($title) ?></h1><?php endif; ?>
     <?php
